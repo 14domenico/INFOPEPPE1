@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+
+<html lang="it">
+<head><meta charset="utf-8"/>
+<title>INFOPPE | Catalogo generale dei bulloni</title>
+<style>
+/* Colori dei collegamenti nell'indice */
+table.indice-resistenza a.alta-link,
+a.alta-link { color: #ef4035 !important; font-weight: bold; text-decoration: none; }
+table.indice-resistenza a.media-link,
+a.media-link { color: #0077c8 !important; font-weight: bold; text-decoration: none; }
+table.indice-resistenza a.bassa-link,
+a.bassa-link { color: #16803c !important; font-weight: bold; text-decoration: none; }
+table.indice-resistenza a.condizioni-di-vendita-genrale,
+a.condizioni-di-vendita-generale { color:orange  !important; font-weight: bold; text-decoration: none; }
+
+/* La parola RESISTENZA evidenziata in giallo */
+table.indice-resistenza .parola-resistenza {
+  background-color: #ffeb3b !important;
+  color: #222222 !important;
+  font-weight: bold;
+  padding: 1px 4px;
+  border-radius: 2px;
+}
+
+/* Link ai prodotti: colore in base alla categoria di resistenza */
+a.product-link.alta-link { color: #ef4035 !important; text-decoration: none; }
+a.product-link.media-link { color: #0077c8 !important; text-decoration: none; }
+a.product-link.bassa-link { color: #16803c !important; text-decoration: none; }
+a.product-link:hover { text-decoration: underline; }
+
+
+/* ===== RESTYLING INFOPPE ===== */
+
+:root {
+  --brand: #07864d;
+  --brand-dark: #075b38;
+  --brand-pale: #eaf5ee;
+  --ink: #1e2b24;
+  --muted: #66756b;
+  --line: #dfe8e2;
+  --surface: #ffffff;
+  --page: #f3f7f4;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+body {
+  margin: 0;
+  padding: 0 0 40px;
+  background: var(--page);
+  color: var(--ink);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  line-height: 1.5;
+}
+body > h1 {
+  position: relative;
+  margin: 0;
+  padding: 42px max(24px, calc((100% - 1220px)/2));
+  color: #fff;
+  background: linear-gradient(115deg, #064b30 0%, #07864d 62%, #21a66b 100%);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(27px, 4vw, 43px);
+  letter-spacing: -.7px;
+  line-height: 1.15;
+  box-shadow: 0 8px 28px rgba(4, 74, 43, .16);
+}
+body > h1::after {
+  content: "INFOPPE  •  GAMMA STANDARD A MAGAZZINO";
+  display: block;
+  margin-top: 12px;
+  color: rgba(255,255,255,.78);
+  font: 700 11px/1.4 Inter, "Segoe UI", Arial, sans-serif;
+  letter-spacing: .19em;
+}
+main > p {
+  width: min(1220px, calc(100% - 40px));
+  margin-left: auto;
+  margin-right: auto;
+}
+main > p:nth-of-type(1) {
+  margin-top: 34px;
+  margin-bottom: 8px;
+  color: var(--ink);
+  font-size: clamp(20px, 2.5vw, 27px) !important;
+  font-weight: 800;
+  letter-spacing: -.4px;
+}
+main > p:nth-of-type(2) {
+  margin-top: 0;
+  margin-bottom: 14px;
+  color: var(--muted);
+  font-size: 13px !important;
+  font-weight: 700;
+  letter-spacing: .14em;
+}
+main > p:nth-of-type(3) { display: none; }
+
+main > p.catalog-caption {
+  margin-top: 0;
+  margin-bottom: 18px;
+  color: #718078;
+  font-size: 14px !important;
+  line-height: 1.6;
+}
+main > p.catalog-caption::before {
+  content: "GUIDA ALLA CONSULTAZIONE";
+  display: block;
+  margin-bottom: 5px;
+  color: var(--brand-dark);
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: .15em;
+}
+/* Indice: card ordinata con collegamenti ben leggibili */
+table.indice-resistenza {
+  width: min(1220px, calc(100% - 40px));
+  margin: 0 auto 34px;
+  border: 1px solid var(--line) !important;
+  border-collapse: separate !important;
+  border-spacing: 0;
+  overflow: hidden;
+  background: var(--surface);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(24, 57, 37, .06);
+}
+table.indice-resistenza tr td {
+  padding: 12px 18px;
+  border: 0 !important;
+  border-bottom: 1px solid #edf1ee !important;
+  color: #35443a;
+  font-size: 14px;
+  font-weight: 650;
+}
+table.indice-resistenza tr:last-child td { border-bottom: 0 !important; }
+table.indice-resistenza tr:hover td { background: #f7fbf8; }
+table.indice-resistenza a {
+  display: inline-block;
+  padding: 3px 8px;
+  margin: 0 2px;
+  border-radius: 6px;
+  background: #f4f6f5;
+  transition: transform .18s ease, background .18s ease;
+}
+table.indice-resistenza a:hover { transform: translateY(-1px); background: #e9f1ec; }
+table.indice-resistenza a.condizioni-di-vendita-generale {
+  color: #a85d00 !important;
+  background: #fff4df;
+}
+.parola-resistenza {
+  margin-left: 4px;
+  padding: 3px 7px !important;
+  border-radius: 5px !important;
+  background: #fff2b8 !important;
+  color: #765800 !important;
+  font-size: 10px;
+  letter-spacing: .07em;
+}
+
+/* Tabelle catalogo: superficie pulita, intestazioni e didascalie */
+main > table:not(.indice-resistenza) {
+  width: min(1220px, calc(100% - 40px)) !important;
+  margin: 0 auto 38px;
+  border: 1px solid var(--line) !important;
+  border-collapse: separate !important;
+  border-spacing: 0;
+  overflow: hidden;
+  background: var(--surface);
+  border-radius: 16px;
+  box-shadow: 0 12px 34px rgba(24, 57, 37, .07);
+}
+main > table:not(.indice-resistenza) tr:first-child th {
+  padding: 17px 20px !important;
+  border: 0 !important;
+  text-align: left !important;
+  font-size: 20px !important;
+  letter-spacing: .01em;
+}
+main > table:not(.indice-resistenza) tr:nth-child(2) th {
+  padding: 13px 10px !important;
+  color: #34463a;
+  background: #f0f5f1 !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--line) !important;
+  font-size: 11px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+main > table:not(.indice-resistenza) td {
+  padding: 11px 9px;
+  border: 0 !important;
+  border-bottom: 1px solid #edf1ee !important;
+  color: #435148;
+  font-size: 13px;
+  text-align: center;
+  vertical-align: middle;
+}
+main > table:not(.indice-resistenza) tr:last-child td { border-bottom: 0 !important; }
+main > table:not(.indice-resistenza) tr:not(:first-child):not(:nth-child(2)):hover td {
+  background: #f7fbf8;
+}
+main > table:not(.indice-resistenza) td:nth-child(2) { text-align: left; min-width: 210px; }
+main > table:not(.indice-resistenza) td img {
+  display: block;
+  width: 112px;
+  height: 82px;
+  object-fit: contain;
+  margin: 0 auto;
+  padding: 5px;
+  background: #fff;
+  border: 1px solid #edf1ee;
+  border-radius: 9px;
+}
+a.product-link {
+  display: inline-block;
+  font-weight: 750;
+  line-height: 1.4;
+  text-decoration: none !important;
+  transition: opacity .18s ease, text-decoration-color .18s ease;
+}
+a.product-link:hover { opacity: .76; text-decoration: underline !important; }
+a.product-link.alta-link { color: #d9362d !important; }
+a.product-link.media-link { color: #0879b8 !important; }
+a.product-link.bassa-link { color: #138044 !important; }
+select {
+  min-width: 82px;
+  padding: 7px 24px 7px 9px;
+  border: 1px solid #d6e1d9;
+  border-radius: 7px;
+  background: #fff;
+  color: #33443a;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+select:focus { outline: 3px solid rgba(7,134,77,.15); border-color: var(--brand); }
+
+
+@media (max-width: 760px) {
+  body > h1 { padding: 30px 20px; }
+  main > p { width: calc(100% - 28px); }
+  table.indice-resistenza,
+  main > table:not(.indice-resistenza) {
+    width: calc(100% - 22px) !important;
+  }
+  main > table:not(.indice-resistenza) {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  main > table:not(.indice-resistenza) tr:nth-child(2) th { white-space: nowrap; }
+  main > table:not(.indice-resistenza) td { min-width: 75px; }
+  main > table:not(.indice-resistenza) td:nth-child(2) { min-width: 190px; }
+  table.indice-resistenza tr td { padding: 11px 12px; font-size: 12px; }
+}
+@media print {
+  body { background: #fff; }
+  body > h1 { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  main > table:not(.indice-resistenza) { box-shadow: none; break-inside: avoid; }
+}
+
+
+/* Uniforma SOLO la sezione BASSA RESISTENZA alle tabelle Alta e Media */
+#sezione-bassa-resistenza {
+  width: min(1220px, calc(100% - 40px));
+  margin: 0 auto 38px;
+}
+#sezione-bassa-resistenza > table {
+  width: 100% !important;
+  margin: 0;
+  border: 1px solid var(--line) !important;
+  border-collapse: separate !important;
+  border-spacing: 0;
+  overflow: hidden;
+  background: var(--surface);
+  border-radius: 16px;
+  box-shadow: 0 12px 34px rgba(24, 57, 37, .07);
+}
+#sezione-bassa-resistenza > table tr:first-child th {
+  padding: 17px 20px !important;
+  border: 0 !important;
+  text-align: left !important;
+  font-size: 20px !important;
+  letter-spacing: .01em;
+}
+#sezione-bassa-resistenza > table tr:nth-child(2) th {
+  padding: 13px 10px !important;
+  color: #34463a;
+  background: #f0f5f1 !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--line) !important;
+  font-size: 11px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+#sezione-bassa-resistenza > table td {
+  padding: 11px 9px;
+  border: 0 !important;
+  border-bottom: 1px solid #edf1ee !important;
+  color: #435148;
+  font-size: 13px;
+  text-align: center;
+  vertical-align: middle;
+}
+#sezione-bassa-resistenza > table tr:last-child td {
+  border-bottom: 0 !important;
+}
+#sezione-bassa-resistenza > table tr:not(:first-child):not(:nth-child(2)):hover td {
+  background: #f7fbf8;
+}
+#sezione-bassa-resistenza > table td:nth-child(2) {
+  text-align: left;
+  min-width: 210px;
+}
+#sezione-bassa-resistenza > table td img {
+  display: block;
+  width: 112px;
+  height: 82px;
+  object-fit: contain;
+  margin: 0 auto;
+  padding: 5px;
+  background: #fff;
+  border: 1px solid #edf1ee;
+  border-radius: 9px;
+}
+#sezione-bassa-resistenza a.product-link.bassa-link {
+  color: #138044 !important;
+  font-weight: 750;
+  text-decoration: none !important;
+}
+#sezione-bassa-resistenza a.product-link:hover {
+  opacity: .76;
+  text-decoration: underline !important;
+}
+@media (max-width: 760px) {
+  #sezione-bassa-resistenza {
+    width: calc(100% - 22px);
+  }
+  #sezione-bassa-resistenza > table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  #sezione-bassa-resistenza > table tr:nth-child(2) th {
+    white-space: nowrap;
+  }
+  #sezione-bassa-resistenza > table td {
+    min-width: 75px;
+  }
+  #sezione-bassa-resistenza > table td:nth-child(2) {
+    min-width: 190px;
+  }
+}
+
+
+main > .catalog-heading {
+  width: min(1220px, calc(100% - 40px)); margin: 34px auto 8px;
+  color: var(--ink); font-size: clamp(20px, 2.5vw, 27px);
+  font-weight: 800; letter-spacing: -.4px;
+}
+main > .catalog-subheading {
+  width: min(1220px, calc(100% - 40px)); margin: 0 auto 14px;
+  color: var(--muted); font-size: 13px; font-weight: 800;
+  letter-spacing: .14em;
+}
+
+.site-footer {
+  width: min(1220px, calc(100% - 40px)); margin: 30px auto 0;
+  padding: 16px 0; border-top: 1px solid var(--line);
+  color: #52645a; font-size: 13px;
+}
+</style>
+<meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="Catalogo generale INFOPPE: viti, bulloni, dadi e minuteria con schede tecniche suddivise per classe di resistenza." name="description"/></head>
+<body>
+<h1><strong>CATALOGO GENERALE DEI BULLONI</strong></h1><main id="contenuto-principale"><h2 class="catalog-heading">INDICE GENERALE DEI PRODOTTI</h2><p class="catalog-caption">Consulta le categorie e seleziona il livello di resistenza per raggiungere direttamente la famiglia di prodotti.</p><h2 class="catalog-subheading">GAMMA STANDARD A MAGAZZINO</h2><table aria-label="Indice dei prodotti per categoria e resistenza" border="1" class="indice-resistenza">
+<tr><td>VITI CON DIVERSE TESTE <a class="alta-link" href="#1-alta">ALTA</a>/<a class="media-link" href="#1-media">MEDIA</a>/<a class="bassa-link" href="#1-bassa">BASSA</a> <span class="parola-resistenza">RESISTENZA</span></td></tr>
+<tr><td>VITI SENZA TESTE <a class="alta-link" href="#2-alta">ALTA</a>/<a class="media-link" href="#2-media">MEDIA</a> <span class="parola-resistenza">RESISTENZA</span></td></tr>
+<tr><td>PRIGIONIERI <a class="alta-link" href="#3-alta">ALTA</a>/<a class="media-link" href="#3-media">MEDIA</a> <span class="parola-resistenza">RESISTENZA</span></td></tr>
+<tr><td>VITI A TESTA ESAGONALE <a class="alta-link" href="#4-alta">ALTA</a> <span class="parola-resistenza">RESISTENZA</span></td></tr>
+<tr><td>TAPPI <a class="alta-link" href="#5-alta">ALTA</a>/<a class="media-link" href="#5-media">MEDIA</a> <span class="parola-resistenza">RESISTENZA</span></td></tr>
+<tr><td>BULLONI CARPENTERIA <a class="alta-link" href="#6-alta">ALTA</a> <span class="parola-resistenza">RESISTENZA</span></td></tr>
+<tr><td>DADI <a class="alta-link" href="#7-alta">ALTA</a>/<a class="media-link" href="#7-media">MEDIA</a> <span class="parola-resistenza">RESISTENZA</span></td></tr>
+<tr><td>BARRA FILETTATA <a class="alta-link" href="#7.1-alta">ALTA</a>/<a class="bassa-link" href="#7.1-bassa">BASSA</a> <span class="parola-resistenza">RESISTENZA</span></td></tr>
+<tr><td>VITI AD ALETTE <a class="media-link" href="#8-media">MEDIA</a> <span class="parola-resistenza">RESISTENZA</span></td></tr>
+<tr><td>SPINE <a class="media-link" href="#9-media">MEDIA</a> <span class="parola-resistenza">RESISTENZA</span></td></tr>
+<tr><td>DADI AUTOBLOCCANTI <a class="media-link" href="#10-media">MEDIA</a> <span class="parola-resistenza">RESISTENZA</span></td></tr>
+<tr><td>VITI AUTOFILETTANTI <a class="bassa-link" href="#11-bassa">BASSA</a> <span class="parola-resistenza">RESISTENZA</span></td></tr>
+<tr><td>VITI TRILOBATE <a class="bassa-link" href="#11.1-bassa">BASSA</a> <span class="parola-resistenza">RESISTENZA</span></td></tr>
+<tr><td>VITI AUTOFORANTI <a class="bassa-link" href="#12-bassa">BASSA</a> <span class="parola-resistenza">RESISTENZA</span></td></tr>
+<tr><td> <a aria-label="CONDIZIONI DI VENDITA GENERALE (si apre in una nuova scheda)" class="condizioni-di-vendita-generale" href="peppe_vendita.html" target="_blank">CONDIZIONI DI VENDITA GENERALE</a></td></tr>
+</table><!-- INIZIO SEZIONE ALTA RESISTENZA --><table border="1" cellpadding="8" cellspacing="0" width="100%">
+<tr bgcolor="#ef4035">
+<th align="left" colspan="8" scope="colgroup">
+<font color="white" size="5">Alta resistenza</font>
+</th>
+</tr>
+<tr bgcolor="#f5a18c">
+<th scope="col">Disegno</th>
+<th scope="col">Descrizione</th>
+<th scope="col">ISO</th>
+<th scope="col">UNI</th>
+<th scope="col">DIN</th>
+<th scope="col">Mat./classe</th>
+<th scope="col">da/a</th>
+<th scope="col">Rif. cat. gen.</th>
+</tr>
+<tr id="1-alta">
+<td><img alt="Viti a testa cilindrica con cava esagonale" height="100" src="1.jpg" width="130"/></td>
+<td><a aria-label="Viti a testa cilindrica con cava esagonale (si apre in una nuova scheda)" class="product-link alta-link" href="gerry1.html" rel="noopener noreferrer" target="_blank">Viti a testa cilindrica con cava esagonale </a></td>
+<td>4014</td><td>5737</td><td>931</td>
+<td>8.8 / 10.9</td>
+<td><select aria-label="Seleziona la misura per Viti a testa cilindrica con cava esagonale" autocomplete="off" id="misura-prodotto-1"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select></td>
+<td>1</td>
+</tr>
+<tr>
+<td><img alt="Vite a testa cilindrica con esagono incassato a tutto filetto" height="100" src="2.jpg" width="130"/></td>
+<td><a aria-label="Vite a testa cilindrica con esagono incassato a tutto filetto (si apre in una nuova scheda)" class="product-link alta-link" href="gerry2.html" rel="noopener noreferrer" target="_blank">Vite a testa cilindrica con esagono incassato a tutto filetto</a></td>
+<td></td><td>-</td><td>-</td>
+<td>8.8 / 12.9</td>
+<td><select aria-label="Seleziona la misura per Vite a testa cilindrica con esagono incassato a tutto filetto" autocomplete="off" id="misura-prodotto-2"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select></td>
+<td>2</td>
+</tr>
+<tr>
+<td><img alt="Viti a testa cilindrica bassa con cava esagonale" height="100" src="3.jpg" width="130"/></td>
+<td><a aria-label="Viti a testa cilindrica bassa con cava esagonale (si apre in una nuova scheda)" class="product-link alta-link" href="gerry3.html" rel="noopener noreferrer" target="_blank">Viti a testa cilindrica bassa con cava esagonale</a></td>
+<td></td><td>9327</td><td>7984</td>
+<td>8.8</td>
+<td><select aria-label="Seleziona la misura per Viti a testa cilindrica bassa con cava esagonale" autocomplete="off" id="misura-prodotto-3"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select></td>
+<td>3</td>
+</tr>
+<tr>
+<td><img alt="Vite a testa cilindrica con filettatura UNC" height="100" src="4.jpg" width="130"/></td>
+<td><a aria-label="Vite a testa cilindrica con filettatura UNC (si apre in una nuova scheda)" class="product-link alta-link" href="gerry4.html" rel="noopener noreferrer" target="_blank">Vite a testa cilindrica con filettatura UNC</a></td>
+<td></td><td>-</td><td>-</td>
+<td>12.9</td>
+<td><select aria-label="Seleziona la misura per Vite a testa cilindrica con filettatura UNC" autocomplete="off" id="misura-prodotto-4"><option>Seleziona</option><option>1/4</option><option>1/2</option><option>1</option></select></td>
+<td>4</td>
+</tr>
+<tr>
+<td><img alt="Viti a testa cilindrica con gambo rettificato" height="100" src="5.jpg" width="130"/></td>
+<td><a aria-label="Viti a testa cilindrica con gambo rettificato (si apre in una nuova scheda)" class="product-link alta-link" href="gerry5.html" rel="noopener noreferrer" target="_blank">Viti a testa cilindrica con gambo rettificato</a></td>
+<td></td><td>-</td><td>-</td>
+<td>12.9</td>
+<td><select aria-label="Seleziona la misura per Viti a testa cilindrica con gambo rettificato" autocomplete="off" id="misura-prodotto-5"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select></td>
+<td>5</td>
+</tr>
+<tr>
+<td><img alt="Viti a testa bombata con esagono incassato" height="100" src="6.jpg" width="130"/></td>
+<td><a aria-label="Viti a testa bombata con esagono incassato (si apre in una nuova scheda)" class="product-link alta-link" href="gerry6.html" rel="noopener noreferrer" target="_blank">Viti a testa bombata con esagono incassato</a></td>
+<td>7380</td><td></td><td>-</td>
+<td>10.9</td>
+<td><select aria-label="Seleziona la misura per Viti a testa bombata con esagono incassato" autocomplete="off" id="misura-prodotto-6"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select></td>
+<td>6</td>
+</tr>
+<tr>
+<td><img alt="Viti a testa svasata piana con cava esagonale" height="100" src="7.jpg" width="130"/></td>
+<td><a aria-label="Viti a testa svasata piana con cava esagonale (si apre in una nuova scheda)" class="product-link alta-link" href="gerry7.html" rel="noopener noreferrer" target="_blank">Viti a testa svasata piana con cava esagonale</a></td>
+<td></td><td>5933</td><td>7991</td>
+<td>10.9 / 12.9</td>
+<td><select aria-label="Seleziona la misura per Viti a testa svasata piana con cava esagonale" autocomplete="off" id="misura-prodotto-7"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select></td>
+<td>7</td>
+</tr>
+<tr id="2-alta">
+<td><img alt="Viti senza testa con estremità piana" height="100" src="8.jpg" width="130"/></td>
+<td><a aria-label="Viti senza testa con estremità piana (si apre in una nuova scheda)" class="product-link alta-link" href="gerry8.html" rel="noopener noreferrer" target="_blank">Viti senza testa con estremità piana</a></td>
+<td>4026</td><td>5923</td><td>913</td>
+<td>45H / 14.9</td>
+<td><select aria-label="Seleziona la misura per Viti senza testa con estremità piana" autocomplete="off" id="misura-prodotto-8"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select></td>
+<td>8</td>
+</tr>
+<tr>
+<td><img alt="Viti senza testa con estremità cilindrica" height="100" src="9.jpg" width="130"/></td>
+<td><a aria-label="Viti senza testa con estremità cilindrica (si apre in una nuova scheda)" class="product-link alta-link" href="gerry9.html" rel="noopener noreferrer" target="_blank">Viti senza testa con estremità cilindrica</a></td>
+<td>4028</td><td>5925</td><td>915</td>
+<td>45H / 14.9</td>
+<td><select aria-label="Seleziona la misura per Viti senza testa con estremità cilindrica" autocomplete="off" id="misura-prodotto-9"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select></td>
+<td>9</td>
+</tr>
+<tr>
+<td><img alt="Viti senza testa con estremità conica" height="100" src="10.jpg" width="130"/></td>
+<td><a aria-label="Viti senza testa con estremità conica (si apre in una nuova scheda)" class="product-link alta-link" href="gerry10.html" rel="noopener noreferrer" target="_blank">Viti senza testa con estremità conica</a></td>
+<td>4027</td><td>5927</td><td>914</td>
+<td>45H / 14.9</td>
+<td><select aria-label="Seleziona la misura per Viti senza testa con estremità conica" autocomplete="off" id="misura-prodotto-10"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select></td>
+<td>10</td>
+</tr>
+<tr>
+<td><img alt="Viti senza testa con estremità a coppa" height="100" src="11.jpg" width="130"/></td>
+<td><a aria-label="Viti senza testa con estremità a coppa (si apre in una nuova scheda)" class="product-link alta-link" href="gerry11.html" rel="noopener noreferrer" target="_blank">Viti senza testa con estremità a coppa</a></td>
+<td>4029</td><td>5929</td><td>916</td>
+<td>45H / 14.9</td>
+<td><select aria-label="Seleziona la misura per Viti senza testa con estremità a coppa" autocomplete="off" id="misura-prodotto-11"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select></td>
+<td>11</td>
+</tr>
+<tr>
+<td><img alt="Chiavi maschio esagonali piegate" height="100" src="12.jpg" width="130"/></td>
+<td><a aria-label="Chiavi maschio esagonali piegate (si apre in una nuova scheda)" class="product-link alta-link" href="gerry12.html" rel="noopener noreferrer" target="_blank">Chiavi maschio esagonali piegate</a></td>
+<td>2936</td><td>6753</td><td>911</td>
+<td>10.9 / 14.9</td>
+<td><select aria-label="Seleziona la misura per Chiavi maschio esagonali piegate" autocomplete="off" id="misura-prodotto-12"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select></td>
+<td>12</td>
+</tr>
+<tr id="3-alta">
+<td><img alt="Viti prigioniere a radice corta" height="100" src="13.jpg" width="130"/></td>
+<td><a aria-label="Viti prigioniere a radice corta (si apre in una nuova scheda)" class="product-link alta-link" href="gerry13.html" rel="noopener noreferrer" target="_blank">Viti prigioniere a radice corta</a></td>
+<td></td><td>5909</td><td>938</td>
+<td>8.8</td>
+<td><select aria-label="Seleziona la misura per Viti prigioniere a radice corta" autocomplete="off" id="misura-prodotto-13"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select></td>
+<td>13</td>
+</tr>
+<tr>
+<td><img alt="Viti prigioniere a radice media" height="100" src="14.jpg" width="130"/></td>
+<td><a aria-label="Viti prigioniere a radice media (si apre in una nuova scheda)" class="product-link alta-link" href="gerry14.html" rel="noopener noreferrer" target="_blank">Viti prigioniere a radice media</a></td>
+<td></td><td>5911</td><td>-</td>
+<td>8.8</td>
+<td><select aria-label="Seleziona la misura per Viti prigioniere a radice media" autocomplete="off" id="misura-prodotto-14"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select></td>
+<td>14</td>
+</tr>
+<tr>
+<td><img alt="Viti prigioniere a radice media passo fine" height="100" src="15.jpg" width="130"/></td>
+<td><a aria-label="Viti prigioniere a radice media passo fine (si apre in una nuova scheda)" class="product-link alta-link" href="gerry15.html" rel="noopener noreferrer" target="_blank">Viti prigioniere a radice media passo fine</a></td>
+<td></td><td>5912</td><td>-</td>
+<td>-</td>
+<td><select aria-label="Seleziona la misura per Viti prigioniere a radice media passo fine" autocomplete="off" id="misura-prodotto-15"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select></td>
+<td>15</td>
+</tr>
+<tr>
+<td><img alt="Viti prigioniere a radice lunga" height="100" src="16.jpg" width="130"/></td>
+<td><a aria-label="Viti prigioniere a radice lunga (si apre in una nuova scheda)" class="product-link alta-link" href="gerry16.html" rel="noopener noreferrer" target="_blank">Viti prigioniere a radice lunga</a></td>
+<td></td><td>5914</td><td>835</td>
+<td>8.8</td>
+<td><select aria-label="Seleziona la misura per Viti prigioniere a radice lunga" autocomplete="off" id="misura-prodotto-16"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select></td>
+<td>16</td>
+</tr>
+<tr>
+<td><img alt="Viti prigioniere a radice media" height="100" src="14.jpg" width="130"/></td>
+<td><a aria-label="Viti prigioniere a radice media (si apre in una nuova scheda)" class="product-link alta-link" href="gerry17.html" rel="noopener noreferrer" target="_blank">Viti prigioniere a radice media</a></td>
+<td></td><td>-</td><td>939</td>
+<td>8.8</td>
+<td><select aria-label="Seleziona la misura per Viti prigioniere a radice media" autocomplete="off" id="misura-prodotto-17"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select></td>
+<td>17</td>
+</tr>
+<tr id="4-alta">
+<td><img alt="Viti a testa esagonale con gambo parzialmente filettato passo grosso" height="100" src="17.jpg" width="130"/></td>
+<td><a aria-label="Viti a testa esagonale con gambo parzialmente filettato passo grosso (si apre in una nuova scheda)" class="product-link alta-link" href="gerry18.html" rel="noopener noreferrer" target="_blank">Viti a testa esagonale con gambo parzialmente filettato passo grosso</a></td>
+<td>4014</td><td>5737</td><td>931</td>
+<td>8.8 / 10.9</td>
+<td><select aria-label="Seleziona la misura per Viti a testa esagonale con gambo parzialmente filettato passo grosso" autocomplete="off" id="misura-prodotto-18"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select></td>
+<td>18</td>
+</tr>
+<tr>
+<td><img alt="Viti a testa esagonale con gambo parzialmente filettato passo fine" height="100" src="18.jpg" width="130"/></td>
+<td><a aria-label="Viti a testa esagonale con gambo parzialmente filettato passo fine (si apre in una nuova scheda)" class="product-link alta-link" href="gerry19.html" rel="noopener noreferrer" target="_blank">Viti a testa esagonale con gambo parzialmente filettato passo fine</a></td>
+<td>8765</td><td>5738</td><td>960</td>
+<td>8.8 / 10.9</td>
+<td><select aria-label="Seleziona la misura per Viti a testa esagonale con gambo parzialmente filettato passo fine" autocomplete="off" id="misura-prodotto-19"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select></td>
+<td>19</td>
+</tr>
+<tr>
+<td><img alt="Viti a testa esagonale filettatura unificata americana UNC" height="100" src="19.jpg" width="130"/></td>
+<td class="descrizione"><a aria-label="Viti a testa esagonale filettatura unificata americana UNC (si apre in una nuova scheda)" class="product-link alta-link" href="gerry20.html" rel="noopener noreferrer" target="_blank">Viti a testa esagonale filettatura unificata americana UNC</a></td>
+<td></td><td>-</td><td>-</td>
+<td>8.8</td>
+<td><select aria-label="Seleziona la misura per Viti a testa esagonale filettatura unificata americana UNC" autocomplete="off" id="misura-prodotto-20"><option>Seleziona</option><option>1/4</option><option>1/2</option><option>1</option></select></td>
+<td>20</td>
+</tr>
+<tr>
+<td><img alt="Viti a testa esagonale filettatura unificata americana UNF" height="100" src="20.jpg" width="130"/></td>
+<td class="descrizione"><a aria-label="Viti a testa esagonale filettatura unificata americana UNF (si apre in una nuova scheda)" class="product-link alta-link" href="gerry21.html" rel="noopener noreferrer" target="_blank">Viti a testa esagonale filettatura unificata americana UNF</a></td>
+<td></td><td>-</td><td>-</td>
+<td>8.8</td>
+<td><select aria-label="Seleziona la misura per Viti a testa esagonale filettatura unificata americana UNF" autocomplete="off" id="misura-prodotto-21"><option>Seleziona</option><option>1/4</option><option>1/2</option><option>1</option></select></td>
+<td>21</td>
+</tr>
+<tr>
+<td><img alt="Viti a testa esagonale con gambo interamente filettato passo grosso" height="100" src="21.jpg" width="130"/></td>
+<td class="descrizione"><a aria-label="Viti a testa esagonale con gambo interamente filettato passo grosso (si apre in una nuova scheda)" class="product-link alta-link" href="gerry22.html" rel="noopener noreferrer" target="_blank">Viti a testa esagonale con gambo interamente filettato passo grosso</a></td>
+<td>4017</td><td>5739</td><td>933</td>
+<td>8.8 / 10.9</td>
+<td><select aria-label="Seleziona la misura per Viti a testa esagonale con gambo interamente filettato passo grosso" autocomplete="off" id="misura-prodotto-22"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select></td>
+<td>22</td>
+</tr>
+<tr>
+<td><img alt="Viti a testa esagonale con gambo interamente filettato passo fine" height="100" src="22.jpg" width="130"/></td>
+<td class="descrizione"><a aria-label="Viti a testa esagonale con gambo interamente filettato passo fine (si apre in una nuova scheda)" class="product-link alta-link" href="gerry23.html" rel="noopener noreferrer" target="_blank">Viti a testa esagonale con gambo interamente filettato passo fine</a></td>
+<td>8676</td><td>5740</td><td>961</td>
+<td>8.8 / 10.9</td>
+<td><select aria-label="Seleziona la misura per Viti a testa esagonale con gambo interamente filettato passo fine" autocomplete="off" id="misura-prodotto-23"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select></td>
+<td>23</td>
+</tr>
+<tr>
+<td><img alt="Viti a testa esagonale flangiata" height="100" src="23.jpg" width="130"/></td>
+<td class="descrizione"><a aria-label="Viti a testa esagonale flangiata (si apre in una nuova scheda)" class="product-link alta-link" href="gerry24.html" rel="noopener noreferrer" target="_blank">Viti a testa esagonale flangiata</a></td>
+<td></td><td>-</td><td>6921</td>
+<td>8.8</td>
+<td><select aria-label="Seleziona la misura per Viti a testa esagonale flangiata" autocomplete="off" id="misura-prodotto-24"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select></td>
+<td>24</td>
+</tr>
+<tr id="5-alta">
+<td><img alt="Tappi conici con esagono incassato filetto GAS" height="100" src="24.jpg" width="130"/></td>
+<td class="descrizione"><a aria-label="Tappi conici con esagono incassato filetto GAS (si apre in una nuova scheda)" class="product-link alta-link" href="gerry25.html" rel="noopener noreferrer" target="_blank">Tappi conici con esagono incassato filetto GAS</a></td>
+<td></td><td>-</td><td></td>
+<td>12.9</td>
+<td><select aria-label="Seleziona la misura per Tappi conici con esagono incassato filetto GAS" autocomplete="off" id="misura-prodotto-25"><option>Seleziona</option><option>1/8</option><option>1/4</option><option>1/2</option></select></td>
+<td>25</td>
+</tr>
+<tr>
+<td><img alt="Tappi conici con esagono incassato filetto NPTF DRY SEAL" height="100" src="25.jpg" width="130"/></td>
+<td class="descrizione"><a aria-label="Tappi conici con esagono incassato filetto NPTF DRY SEAL (si apre in una nuova scheda)" class="product-link alta-link" href="gerry26.html" rel="noopener noreferrer" target="_blank">Tappi conici con esagono incassato filetto NPTF DRY SEAL</a></td>
+<td></td><td>-</td><td>-</td>
+<td>12.9</td>
+<td><select aria-label="Seleziona la misura per Tappi conici con esagono incassato filetto NPTF DRY SEAL" autocomplete="off" id="misura-prodotto-26"><option>Seleziona</option><option>1/16</option><option>1/8</option><option>1/4</option></select></td>
+<td>26</td>
+</tr>
+<tr>
+<td><img alt="Tappi conici con esagono incassato filetto NPTF LEVL SEAL" height="100" src="26.jpg" width="130"/></td>
+<td class="descrizione"><a aria-label="Tappi conici con esagono incassato filetto NPTF LEVL SEAL (si apre in una nuova scheda)" class="product-link alta-link" href="gerry27.html" rel="noopener noreferrer" target="_blank">Tappi conici con esagono incassato filetto NPTF LEVL SEAL</a></td>
+<td></td><td>-</td><td>-</td>
+<td>12.9</td>
+<td><select aria-label="Seleziona la misura per Tappi conici con esagono incassato filetto NPTF LEVL SEAL" autocomplete="off" id="misura-prodotto-27"><option>Seleziona</option><option>1/16</option><option>1/8</option><option>1/4</option></select></td>
+<td>27</td>
+</tr>
+<tr id="6-alta">
+<td><img alt="Viti a testa esagonale larga per carpenteria" height="100" src="27.jpg" width="130"/></td>
+<td class="descrizione"><a aria-label="Viti a testa esagonale larga per carpenteria (si apre in una nuova scheda)" class="product-link alta-link" href="gerry28.html" rel="noopener noreferrer" target="_blank">Viti a testa esagonale larga per carpenteria</a></td>
+<td></td><td>5712</td><td>6914</td>
+<td>10.9</td>
+<td><select aria-label="Seleziona la misura per Viti a testa esagonale larga per carpenteria" autocomplete="off" id="misura-prodotto-28"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select></td>
+<td>28</td>
+</tr>
+<tr>
+<td><img alt="Dadi esagonali larghi ad alta resistenza per carpenteri" height="100" src="28.jpg" width="130"/></td>
+<td class="descrizione"><a aria-label="Dadi esagonali larghi ad alta resistenza per carpenteria (si apre in una nuova scheda)" class="product-link alta-link" href="gerry29.html" rel="noopener noreferrer" target="_blank">Dadi esagonali larghi ad alta resistenza per carpenteria</a></td>
+<td></td><td>5713</td><td>6915</td>
+<td>10 HV</td>
+<td><select aria-label="Seleziona la misura per Dadi esagonali larghi ad alta resistenza per carpenteria" autocomplete="off" id="misura-prodotto-29"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select></td>
+<td>29</td>
+</tr>
+<tr>
+<td><img alt="Rosette per bulloni ad alta resistenza per carpenteria" height="100" src="29.jpg" width="130"/></td>
+<td class="descrizione"><a aria-label="Rosette per bulloni ad alta resistenza per carpenteria (si apre in una nuova scheda)" class="product-link alta-link" href="gerry30.html" rel="noopener noreferrer" target="_blank">Rosette per bulloni ad alta resistenza per carpenteria</a></td>
+<td></td><td>5714</td><td>6916</td>
+<td>R 80</td>
+<td><select aria-label="Seleziona la misura per Rosette per bulloni ad alta resistenza per carpenteria" autocomplete="off" id="misura-prodotto-30"><option>Seleziona</option><option>Ø17</option><option>Ø21</option><option>Ø25</option></select></td>
+<td>30</td>
+</tr>
+<tr>
+<td><img alt="Piastrine per bulloni ad alta resistenza per carpenteria per appoggio su profilati UPN" height="100" src="30.jpg" width="130"/></td>
+<td class="descrizione"><a aria-label="Piastrine per bulloni ad alta resistenza per carpenteria per appoggio su profilati UPN (si apre in una nuova scheda)" class="product-link alta-link" href="gerry31.html" rel="noopener noreferrer" target="_blank">Piastrine per bulloni ad alta resistenza per carpenteria per appoggio su profilati UPN</a></td>
+<td></td><td>5716</td><td>6918</td>
+<td>R 80</td>
+<td><select aria-label="Seleziona la misura per Piastrine per bulloni ad alta resistenza per carpenteria per appoggio su profilati UPN" autocomplete="off" id="misura-prodotto-31"><option>Seleziona</option><option>Ø16</option><option>Ø20</option><option>Ø24</option></select></td>
+<td>31</td>
+</tr>
+<tr id="7-alta">
+<td><img alt="Dadi esagonali alti" height="100" src="31.jpg" width="130"/></td>
+<td class="descrizione"><a aria-label="Dadi esagonali alti (si apre in una nuova scheda)" class="product-link alta-link" href="gerry32.html" rel="noopener noreferrer" target="_blank">Dadi esagonali alti</a></td>
+<td>4033</td><td>5587</td><td>-</td>
+<td>10 GR. 2H</td>
+<td><select aria-label="Seleziona la misura per Dadi esagonali alti" autocomplete="off" id="misura-prodotto-32"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select></td>
+<td>32</td>
+</tr>
+<tr>
+<td><img alt="Dadi esagonali alti passo fine" height="100" src="32.jpg" width="130"/></td>
+<td class="descrizione"><a aria-label="Dadi esagonali alti passo fine (si apre in una nuova scheda)" class="product-link alta-link" href="gerry33.html" rel="noopener noreferrer" target="_blank">Dadi esagonali alti passo fine</a></td>
+<td>8674</td><td>5587</td><td>-</td>
+<td>10 GR. 2H</td>
+<td><select aria-label="Seleziona la misura per Dadi esagonali alti passo fine" autocomplete="off" id="misura-prodotto-33"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select></td>
+<td>33</td>
+</tr>
+<tr>
+<td><img alt="Dadi esagonali normali a passo grosso" height="100" src="34.jpg" width="130"/></td>
+<td class="descrizione"><a aria-label="Dadi esagonali normali a passo grosso (si apre in una nuova scheda)" class="product-link alta-link" href="gerry34.html" rel="noopener noreferrer" target="_blank">Dadi esagonali normali a passo grosso</a></td>
+<td>4032</td><td>5588</td><td>934</td>
+<td>10</td>
+<td><select aria-label="Seleziona la misura per Dadi esagonali normali a passo grosso" autocomplete="off" id="misura-prodotto-34"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select></td>
+<td>34</td>
+</tr>
+<tr>
+<td><img alt="Dadi esagonali normali a passo fine" height="100" src="34.jpg" width="130"/></td>
+<td class="descrizione"><a aria-label="Dadi esagonali normali a passo fine (si apre in una nuova scheda)" class="product-link alta-link" href="gerry35.html" rel="noopener noreferrer" target="_blank">Dadi esagonali normali a passo fine</a></td>
+<td>8673</td><td>5588</td><td>934</td>
+<td>10</td>
+<td><select aria-label="Seleziona la misura per Dadi esagonali normali a passo fine" autocomplete="off" id="misura-prodotto-35"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select></td>
+<td>35</td>
+</tr>
+<tr>
+<td><img alt="Dadi esagonali bassi a passo grosso" height="100" src="35.jpg" width="130"/></td>
+<td class="descrizione"><a aria-label="Dadi esagonali bassi a passo grosso (si apre in una nuova scheda)" class="product-link alta-link" href="gerry36.html" rel="noopener noreferrer" target="_blank">Dadi esagonali bassi a passo grosso</a></td>
+<td>4035</td><td>5589</td><td>936</td>
+<td>10</td>
+<td><select aria-label="Seleziona la misura per Dadi esagonali bassi a passo grosso" autocomplete="off" id="misura-prodotto-36"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select></td>
+<td>36</td>
+</tr>
+<tr>
+<td><img alt="Dadi esagonali bassi passo fine" height="100" src="35.jpg" width="130"/></td>
+<td class="descrizione"><a aria-label="Dadi esagonali bassi passo fine (si apre in una nuova scheda)" class="product-link alta-link" href="gerry37.html" rel="noopener noreferrer" target="_blank">Dadi esagonali bassi passo fine</a></td>
+<td>8675</td><td>5589</td><td>936</td>
+<td>10</td>
+<td><select aria-label="Seleziona la misura per Dadi esagonali bassi passo fine" autocomplete="off" id="misura-prodotto-37"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select></td>
+<td>37</td>
+</tr>
+<tr>
+<td><img alt="Dadi esagonali pesanti ASTM UN" height="100" src="36.jpg" width="130"/></td>
+<td class="descrizione"><a aria-label="Dadi esagonali pesanti ASTM UN (si apre in una nuova scheda)" class="product-link alta-link" href="gerry38.html" rel="noopener noreferrer" target="_blank">Dadi esagonali pesanti ASTM UN</a></td>
+<td></td><td>-</td><td>-</td>
+<td>GR. 2H</td>
+<td><select aria-label="Seleziona la misura per Dadi esagonali pesanti ASTM UN" autocomplete="off" id="misura-prodotto-38"><option>Seleziona</option><option>1/4</option><option>1/2</option><option>1</option><option>2</option></select></td>
+<td>38</td>
+</tr>
+<tr id="7.1-alta">
+<td><img alt="Viti a tirante interamente filettate" height="100" src="37.jpg" width="130"/></td>
+<td class="descrizione"><a aria-label="Viti a tirante interamente filettate (si apre in una nuova scheda)" class="product-link alta-link" href="gerry39.html" rel="noopener noreferrer" target="_blank">Viti a tirante interamente filettate
+</a></td>
+<td></td><td>6610</td><td>976 B</td>
+<td>GR. B7</td>
+<td>su misura</td>
+<td>39</td>
+</tr>
+<tr>
+<td><img alt="Viti a tirante interamente filettate passo UN" height="100" src="37.jpg" width="130"/></td>
+<td class="descrizione"><a aria-label="Viti a tirante interamente filettate passo UN (si apre in una nuova scheda)" class="product-link alta-link" href="gerry40.html" rel="noopener noreferrer" target="_blank">Viti a tirante interamente filettate passo UN
+</a></td>
+<td></td><td>-</td><td>-</td>
+<td>GR. B7</td>
+<td>su misura</td>
+<td>40</td>
+</tr>
+<tr>
+<td><img alt="Barra filettata lunghezza 1 metro" height="100" src="38.jpg" width="130"/></td>
+<td class="descrizione"><a aria-label="Barra filettata lunghezza 1 metro (si apre in una nuova scheda)" class="product-link alta-link" href="gerry41.html" rel="noopener noreferrer" target="_blank">
+Barra filettata lunghezza 1 metro
+</a></td>
+<td></td><td></td><td>975</td>
+<td>GR. B7</td>
+<td><select aria-label="Seleziona la misura per Barra filettata lunghezza 1 metro" autocomplete="off" id="misura-prodotto-39"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select></td>
+<td>41</td>
+</tr>
+</table><!-- INIZIO SEZIONE MEDIA RESISTENZA --><table border="1" cellpadding="8" cellspacing="0" width="100%">
+<tr bgcolor="#00A6D2">
+<th align="left" colspan="8" scope="colgroup">
+<font color="white" size="5">Media resistenza</font>
+</th>
+</tr>
+<tr bgcolor="#A8D9DF">
+<th scope="col">Disegno</th>
+<th scope="col">Descrizione</th>
+<th scope="col">ISO</th>
+<th scope="col">UNI</th>
+<th scope="col">DIN</th>
+<th scope="col">Mat./classe</th>
+<th scope="col">da/a</th>
+<th scope="col">Rif. cat. gen.</th>
+</tr>
+<tr id="8-media">
+<td><img alt="Dadi ad alette" height="100" src="39.jpg" width="130"/></td>
+<td class="description"><a aria-label="Dadi ad alette (si apre in una nuova scheda)" class="product-link media-link" href="gerry42.html" rel="noopener noreferrer" target="_blank">Dadi ad alette</a></td>
+<td></td><td>5548</td><td>315</td><td>8</td>
+<td class="size-cell">
+<select aria-label="Seleziona la misura per Dadi ad alette" autocomplete="off" class="size-select" id="media-size-1"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select>
+</td>
+<td>42</td>
+</tr>
+<tr>
+<td><img alt="Viti ad alette" height="100" src="40.jpg" width="130"/></td>
+<td class="description"><a aria-label="Viti ad alette (si apre in una nuova scheda)" class="product-link media-link" href="gerry43.html" rel="noopener noreferrer" target="_blank">Viti ad alette</a></td>
+<td></td><td>5549</td><td>316</td><td>4.8</td>
+<td class="size-cell">
+<select aria-label="Seleziona la misura per Viti ad alette" autocomplete="off" class="size-select" id="media-size-2"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select>
+</td>
+<td>43</td>
+</tr>
+<tr id="1-media">
+<td><img alt="Viti a testa quadra ridotta punta piana" height="100" src="41.jpg" width="130"/></td>
+<td class="description"><a aria-label="Viti a testa quadra ridotta punta piana (si apre in una nuova scheda)" class="product-link media-link" href="gerry44.html" rel="noopener noreferrer" target="_blank">Viti a testa quadra ridotta punta piana</a></td>
+<td></td><td>6050/A</td><td>479</td><td>R 50</td>
+<td class="size-cell">
+<select aria-label="Seleziona la misura per Viti a testa quadra ridotta punta piana" autocomplete="off" class="size-select" id="media-size-3"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select>
+</td>
+<td>44</td>
+</tr>
+<tr>
+<td><img alt="Viti a testa quadra ridotta punta cilindrica" height="100" src="42.jpg" width="130"/></td>
+<td class="description"><a aria-label="Viti a testa quadra ridotta punta cilindrica (si apre in una nuova scheda)" class="product-link media-link" href="gerry45.html" rel="noopener noreferrer" target="_blank">Viti a testa quadra ridotta punta cilindrica</a></td>
+<td></td><td>6050/B</td><td>479</td><td>R 50</td>
+<td class="size-cell">
+<select aria-label="Seleziona la misura per Viti a testa quadra ridotta punta cilindrica" autocomplete="off" class="size-select" id="media-size-4"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select>
+</td>
+<td>45</td>
+</tr>
+<tr>
+<td><img alt="Viti a testa quadra ridotta punta conica" height="100" src="43.jpg" width="130"/></td>
+<td class="description"><a aria-label="Viti a testa quadra ridotta punta conica (si apre in una nuova scheda)" class="product-link media-link" href="gerry46.html" rel="noopener noreferrer" target="_blank">Viti a testa quadra ridotta punta conica</a></td>
+<td></td><td>6050/C</td><td>479</td><td>R 50</td>
+<td class="size-cell">
+<select aria-label="Seleziona la misura per Viti a testa quadra ridotta punta conica" autocomplete="off" class="size-select" id="media-size-5"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select>
+</td>
+<td>46</td>
+</tr>
+<tr id="2-media">
+<td><img alt="Viti senza testa con intaglio punta piana" height="100" src="44.jpg" width="130"/></td>
+<td class="description"><a aria-label="Viti senza testa con intaglio punta piana (si apre in una nuova scheda)" class="product-link media-link" href="gerry47.html" rel="noopener noreferrer" target="_blank">Viti senza testa con intaglio punta piana</a></td>
+<td>4766</td><td>6113</td><td>551</td><td>R 50</td>
+<td class="size-cell">
+<select aria-label="Seleziona la misura per Viti senza testa con intaglio punta piana" autocomplete="off" class="size-select" id="media-size-6"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select>
+</td>
+<td>47</td>
+</tr>
+<tr>
+<td><img alt="Viti senza testa con intaglio punta cilindrica" height="100" src="45.jpg" width="130"/></td>
+<td class="description"><a aria-label="Viti senza testa con intaglio punta cilindrica (si apre in una nuova scheda)" class="product-link media-link" href="gerry48.html" rel="noopener noreferrer" target="_blank">Viti senza testa con intaglio punta cilindrica</a></td>
+<td>7435</td><td>6115</td><td>417</td><td>R 50</td>
+<td class="size-cell">
+<select aria-label="Seleziona la misura per Viti senza testa con intaglio punta cilindrica" autocomplete="off" class="size-select" id="media-size-7"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select>
+</td>
+<td>48</td>
+</tr>
+<tr>
+<td><img alt="Viti senza testa con intaglio punta conica" height="100" src="49.jpg" width="130"/></td>
+<td class="description"><a aria-label="Viti senza testa con intaglio punta conica (si apre in una nuova scheda)" class="product-link media-link" href="gerry49.html" rel="noopener noreferrer" target="_blank">Viti senza testa con intaglio punta conica</a></td>
+<td>7434</td><td>6117</td><td>553</td><td>R 50</td>
+<td class="size-cell">
+<select aria-label="Seleziona la misura per Viti senza testa con intaglio punta conica" autocomplete="off" class="size-select" id="media-size-8"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select>
+</td>
+<td>49</td>
+</tr>
+<tr>
+<td><img alt="Spine coniche" height="100" src="46.jpg" width="130"/></td>
+<td class="description"><a aria-label="Spine coniche (si apre in una nuova scheda)" class="product-link media-link" href="gerry50.html" rel="noopener noreferrer" target="_blank">Spine coniche</a></td>
+<td>2339</td><td>129</td><td>1</td><td>R 50</td>
+<td class="size-cell">
+<select aria-label="Seleziona la misura per Spine coniche" autocomplete="off" class="size-select" id="media-size-9"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select>
+</td>
+<td>50</td>
+</tr>
+<tr id="9-media">
+<td><img alt="Spine coniche con gambo filettato e parte conica costante" height="100" src="50.jpg" width="130"/></td>
+<td class="description"><a aria-label="Spine coniche con gambo filettato e parte conica costante (si apre in una nuova scheda)" class="product-link media-link" href="gerry51.html" rel="noopener noreferrer" target="_blank">Spine coniche con gambo filettato e parte conica costante</a></td>
+<td></td><td>7285</td><td>258</td><td>R 50</td>
+<td class="size-cell">
+<select aria-label="Seleziona la misura per Spine coniche con gambo filettato e parte conica costante" autocomplete="off" class="size-select" id="media-size-10"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select>
+</td>
+<td>51</td>
+</tr>
+<tr>
+<td><img alt="Spine coniche con gambo filettato e lunghezza costante del gambo" height="100" src="50.jpg" width="130"/></td>
+<td class="description"><a aria-label="Spine coniche con gambo filettato e lunghezza costante del gambo (si apre in una nuova scheda)" class="product-link media-link" href="gerry52.html" rel="noopener noreferrer" target="_blank">Spine coniche con gambo filettato e lunghezza costante del gambo</a></td>
+<td></td><td>7286</td><td>7977</td><td>R 50</td>
+<td class="size-cell">
+<select aria-label="Seleziona la misura per Spine coniche con gambo filettato e lunghezza costante del gambo" autocomplete="off" class="size-select" id="media-size-11"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select>
+</td>
+<td>52</td>
+</tr>
+<tr>
+<td><img alt="Spine coniche con foro filettato" height="100" src="46.jpg" width="130"/></td>
+<td class="description"><a aria-label="Spine coniche con foro filettato (si apre in una nuova scheda)" class="product-link media-link" href="gerry53.html" rel="noopener noreferrer" target="_blank">Spine coniche con foro filettato</a></td>
+<td></td><td>7284</td><td>7978</td><td>R 50</td>
+<td class="size-cell">
+<select aria-label="Seleziona la misura per Spine coniche con foro filettato" autocomplete="off" class="size-select" id="media-size-12"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select>
+</td>
+<td>53</td>
+</tr>
+<tr>
+<td><img alt="Spine cilindriche" height="100" src="47.jpg" width="130"/></td>
+<td class="description"><a aria-label="Spine cilindriche (si apre in una nuova scheda)" class="product-link media-link" href="gerry54.html" rel="noopener noreferrer" target="_blank">Spine cilindriche</a></td>
+<td>2338</td><td>1707</td><td>7</td><td>R 70</td>
+<td class="size-cell">
+<select aria-label="Seleziona la misura per Spine cilindriche" autocomplete="off" class="size-select" id="media-size-13"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select>
+</td>
+<td>54</td>
+</tr>
+<tr>
+<td><img alt="Spine cilindriche di precisione" height="100" src="47.jpg" width="130"/></td>
+<td class="description"><a aria-label="Spine cilindriche di precisione (si apre in una nuova scheda)" class="product-link media-link" href="gerry55.html" rel="noopener noreferrer" target="_blank">Spine cilindriche di precisione</a></td>
+<td>8734</td><td>6364 A</td><td>6325</td><td>R 220</td>
+<td class="size-cell">
+<select aria-label="Seleziona la misura per Spine cilindriche di precisione" autocomplete="off" class="size-select" id="media-size-14"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select>
+</td>
+<td>55</td>
+</tr>
+<tr>
+<td><img alt="Spine cilindriche con filetto interno, temprate" height="100" src="48.jpg" width="130"/></td>
+<td class="description"><a aria-label="Spine cilindriche con filetto interno, temprate (si apre in una nuova scheda)" class="product-link media-link" href="gerry56.html" rel="noopener noreferrer" target="_blank">Spine cilindriche con filetto interno, temprate</a></td>
+<td>8735</td><td>6364 B</td><td>7979</td><td>R 220</td>
+<td class="size-cell">
+<select aria-label="Seleziona la misura per Spine cilindriche con filetto interno, temprate" autocomplete="off" class="size-select" id="media-size-15"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select>
+</td>
+<td>56</td>
+</tr>
+<tr id="3-media">
+<td><img alt="Viti prigioniere a radice corta" height="100" src="13.jpg" width="130"/></td>
+<td class="description"><a aria-label="Viti prigioniere a radice corta (si apre in una nuova scheda)" class="product-link media-link" href="gerry57.html" rel="noopener noreferrer" target="_blank">Viti prigioniere a radice corta</a></td>
+<td></td><td>5909</td><td>938</td><td>5.8</td>
+<td class="size-cell">
+<select aria-label="Seleziona la misura per Viti prigioniere a radice corta" autocomplete="off" class="size-select" id="media-size-16"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select>
+</td>
+<td>57</td>
+</tr>
+<tr>
+<td><img alt="Viti prigioniere a radice media" height="100" src="14.jpg" width="130"/></td>
+<td class="description"><a aria-label="Viti prigioniere a radice media (si apre in una nuova scheda)" class="product-link media-link" href="gerry58.html" rel="noopener noreferrer" target="_blank">Viti prigioniere a radice media</a></td>
+<td></td><td>5911</td><td>–</td><td>5.8</td>
+<td class="size-cell">
+<select aria-label="Seleziona la misura per Viti prigioniere a radice media" autocomplete="off" class="size-select" id="media-size-17"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select>
+</td>
+<td>58</td>
+</tr>
+<tr>
+<td><img alt="Viti prigioniere a radice lunga" height="100" src="16.jpg" width="130"/></td>
+<td class="description"><a aria-label="Viti prigioniere a radice lunga (si apre in una nuova scheda)" class="product-link media-link" href="gerry59.html" rel="noopener noreferrer" target="_blank">Viti prigioniere a radice lunga</a></td>
+<td></td><td>5914</td><td>853</td><td>5.8</td>
+<td class="size-cell">
+<select aria-label="Seleziona la misura per Viti prigioniere a radice lunga" autocomplete="off" class="size-select" id="media-size-18"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select>
+</td>
+<td>59</td>
+</tr>
+<tr id="7-media">
+<td><img alt="Dadi esagonali " height="100" src="32.jpg" width="130"/></td>
+<td class="description"><a aria-label="Dadi esagonali (si apre in una nuova scheda)" class="product-link media-link" href="gerry60.html" rel="noopener noreferrer" target="_blank">Dadi esagonali </a></td>
+<td>4033</td><td></td><td>–</td><td>8</td>
+<td class="size-cell">
+<select aria-label="Seleziona la misura per Dadi esagonali" autocomplete="off" class="size-select" id="media-size-20"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select>
+</td>
+<td>60</td>
+</tr>
+<tr>
+<td><img alt="Dadi esagonali bassi con smussi" height="100" src="51.jpg" width="130"/></td>
+<td class="description"><a aria-label="Dadi esagonali bassi con smussi (si apre in una nuova scheda)" class="product-link media-link" href="gerry61.html" rel="noopener noreferrer" target="_blank">Dadi esagonali bassi con smussi</a></td>
+<td>4035</td><td></td><td>–</td><td>8</td>
+<td class="size-cell">
+<select aria-label="Seleziona la misura per Dadi esagonali bassi con smussi" autocomplete="off" class="size-select" id="media-size-22"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select>
+</td>
+<td>61</td>
+</tr>
+<tr>
+<td><img alt="Dadi esagonali tipo 2 con filettatura metrica a passo fine" height="100" src="34.jpg" width="130"/></td>
+<td class="description"><a aria-label="Dadi esagonali tipo 2 con filettatura metrica a passo fine (si apre in una nuova scheda)" class="product-link media-link" href="gerry62.html" rel="noopener noreferrer" target="_blank">Dadi esagonali tipo 2 con filettatura metrica a passo fine</a></td>
+<td>8674</td><td></td><td>–</td><td>8</td>
+<td class="size-cell">
+<select aria-label="Seleziona la misura per Dadi esagonali tipo 2 con filettatura metrica a passo fine" autocomplete="off" class="size-select" id="media-size-23"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select>
+</td>
+<td>62</td>
+</tr>
+<tr>
+<td><img alt="Dadi esagonali tipo 1 con filettatura metrica a passo fine" height="100" src="34.jpg" width="130"/></td>
+<td class="description"><a aria-label="Dadi esagonali tipo 1 con filettatura metrica a passo fine (si apre in una nuova scheda)" class="product-link media-link" href="gerry63.html" rel="noopener noreferrer" target="_blank">Dadi esagonali tipo 1 con filettatura metrica a passo fine</a></td>
+<td>8673</td><td></td><td>–</td><td>8</td>
+<td class="size-cell">
+<select aria-label="Seleziona la misura per Dadi esagonali tipo 1 con filettatura metrica a passo fine" autocomplete="off" class="size-select" id="media-size-24"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select>
+</td>
+<td>63</td>
+</tr>
+<tr>
+<td><img alt="Dadi esagonali bassi con smussi filettatura passo fine" height="100" src="34.jpg" width="130"/></td>
+<td class="description"><a aria-label="Dadi esagonali bassi con smussi filettatura passo fine (si apre in una nuova scheda)" class="product-link media-link" href="gerry64.html" rel="noopener noreferrer" target="_blank">Dadi esagonali bassi con smussi filettatura passo fine</a></td>
+<td>8675</td><td></td><td>–</td><td>8</td>
+<td class="size-cell">
+<select aria-label="Seleziona la misura per Dadi esagonali bassi con smussi filettatura passo fine" autocomplete="off" class="size-select" id="media-size-25"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select>
+</td>
+<td>64</td>
+</tr>
+<tr>
+<td><img alt="Dadi esagonali alti a passo grosso" height="100" src="34.jpg" width="130"/></td>
+<td class="description"><a aria-label="Dadi esagonali alti a passo grosso (si apre in una nuova scheda)" class="product-link media-link" href="gerry65.html" rel="noopener noreferrer" target="_blank">Dadi esagonali alti a passo grosso</a></td>
+<td></td><td>5587</td><td>–</td><td>8</td>
+<td class="size-cell">
+<select aria-label="Seleziona la misura per Dadi esagonali alti a passo grosso" autocomplete="off" class="size-select" id="media-size-26"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select>
+</td>
+<td>65</td>
+</tr>
+<tr>
+<td><img alt="Dadi esagonali alti a passo fine" height="100" src="34.jpg" width="130"/></td>
+<td class="description"><a aria-label="Dadi esagonali alti a passo fine (si apre in una nuova scheda)" class="product-link media-link" href="gerry66.html" rel="noopener noreferrer" target="_blank">Dadi esagonali alti a passo fine</a></td>
+<td></td><td>5587</td><td>–</td><td>8</td>
+<td class="size-cell">
+<select aria-label="Seleziona la misura per Dadi esagonali alti a passo fine" autocomplete="off" class="size-select" id="media-size-27"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select>
+</td>
+<td>66</td>
+</tr>
+<tr>
+<td><img alt="Dadi esagonali normali a passo grosso" height="100" src="34.jpg" width="130"/></td>
+<td class="description"><a aria-label="Dadi esagonali normali a passo grosso (si apre in una nuova scheda)" class="product-link media-link" href="gerry67.html" rel="noopener noreferrer" target="_blank">Dadi esagonali normali a passo grosso</a></td>
+<td></td><td>5588</td><td>934</td><td>8</td>
+<td class="size-cell">
+<select aria-label="Seleziona la misura per Dadi esagonali normali a passo grosso" autocomplete="off" class="size-select" id="media-size-28"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select>
+</td>
+<td>67</td>
+</tr>
+<tr>
+<td><img alt="Dadi esagonali normali passo fine" height="100" src="34.jpg" width="130"/></td>
+<td class="description"><a aria-label="Dadi esagonali normali passo fine (si apre in una nuova scheda)" class="product-link media-link" href="gerry68.html" rel="noopener noreferrer" target="_blank">Dadi esagonali normali passo fine</a></td>
+<td></td><td>5588</td><td>934</td><td>8</td>
+<td class="size-cell">
+<select aria-label="Seleziona la misura per Dadi esagonali normali passo fine" autocomplete="off" class="size-select" id="media-size-29"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select>
+</td>
+<td>68</td>
+</tr>
+<tr>
+<td><img alt="Dadi esagonali bassi a passo grosso" height="100" src="34.jpg" width="130"/></td>
+<td class="description"><a aria-label="Dadi esagonali bassi a passo grosso (si apre in una nuova scheda)" class="product-link media-link" href="gerry69.html" rel="noopener noreferrer" target="_blank">Dadi esagonali bassi a passo grosso</a></td>
+<td></td><td>5589</td><td>936</td><td>8</td>
+<td class="size-cell">
+<select aria-label="Seleziona la misura per Dadi esagonali bassi a passo grosso" autocomplete="off" class="size-select" id="media-size-30"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select>
+</td>
+<td>69</td>
+</tr>
+<tr>
+<td><img alt="Dadi esagonali bassi a passo fine" height="100" src="34.jpg" width="130"/></td>
+<td class="description"><a aria-label="Dadi esagonali bassi a passo fine (si apre in una nuova scheda)" class="product-link media-link" href="gerry70.html" rel="noopener noreferrer" target="_blank">Dadi esagonali bassi a passo fine</a></td>
+<td></td><td>5589</td><td>936</td><td>8</td>
+<td class="size-cell">
+<select aria-label="Seleziona la misura per Dadi esagonali bassi a passo fine" autocomplete="off" class="size-select" id="media-size-31"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select>
+</td>
+<td>70</td>
+</tr>
+<tr>
+<td><img alt="Dadi esagonali normali filettatura UNC" height="100" src="34.jpg" width="130"/></td>
+<td class="description"><a aria-label="Dadi esagonali normali filettatura UNC (si apre in una nuova scheda)" class="product-link media-link" href="gerry71.html" rel="noopener noreferrer" target="_blank">Dadi esagonali normali filettatura UNC</a></td>
+<td></td><td>–</td><td>–</td><td>8</td>
+<td class="size-cell">
+<select aria-label="Seleziona la misura per Dadi esagonali normali filettatura UNC" autocomplete="off" class="size-select" id="media-size-32">
+<option value="">Seleziona</option><option value="1/16">1/16"</option><option value="1/8">1/8"</option><option value="1/4">1/4"</option><option value="5/16">5/16"</option><option value="3/8">3/8"</option><option value="7/16">7/16"</option><option value="1/2">1/2"</option><option value="9/16">9/16"</option><option value="5/8">5/8"</option><option value="3/4">3/4"</option><option value="7/8">7/8"</option><option value="1">1"</option><option value="1 1/4">1 1/4"</option><option value="1 1/2">1 1/2"</option><option value="2">2"</option></select>
+</td>
+<td>71</td>
+</tr>
+<tr>
+<td><img alt="Dadi esagonali normali filettatura UNF" height="100" src="34.jpg" width="130"/></td>
+<td class="description"><a aria-label="Dadi esagonali normali filettatura UNF (si apre in una nuova scheda)" class="product-link media-link" href="gerry72.html" rel="noopener noreferrer" target="_blank">Dadi esagonali normali filettatura UNF</a></td>
+<td></td><td>–</td><td>–</td><td>8</td>
+<td class="size-cell">
+<select aria-label="Seleziona la misura per Dadi esagonali normali filettatura UNF" autocomplete="off" class="size-select" id="media-size-33">
+<option value="">Seleziona</option><option value="1/16">1/16"</option><option value="1/8">1/8"</option><option value="1/4">1/4"</option><option value="5/16">5/16"</option><option value="3/8">3/8"</option><option value="7/16">7/16"</option><option value="1/2">1/2"</option><option value="9/16">9/16"</option><option value="5/8">5/8"</option><option value="3/4">3/4"</option><option value="7/8">7/8"</option><option value="1">1"</option><option value="1 1/4">1 1/4"</option><option value="1 1/2">1 1/2"</option><option value="2">2"</option></select>
+</td>
+<td>72</td>
+</tr>
+<tr>
+<td><img alt="Dadi esagonali normali ad intagli" height="100" src="52.jpg" width="130"/></td>
+<td class="description"><a aria-label="Dadi esagonali normali ad intagli (si apre in una nuova scheda)" class="product-link media-link" href="gerry73.html" rel="noopener noreferrer" target="_blank">Dadi esagonali normali ad intagli</a></td>
+<td></td><td>5593</td><td>935</td><td>5S</td>
+<td class="size-cell">
+<select aria-label="Seleziona la misura per Dadi esagonali normali ad intagli" autocomplete="off" class="size-select" id="media-size-34"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select>
+</td>
+<td>73</td>
+</tr>
+<tr>
+<td><img alt="Dadi esagonali normali ad intagli passo fine" height="100" src="52.jpg" width="130"/></td>
+<td class="description"><a aria-label="Dadi esagonali normali ad intagli passo fine (si apre in una nuova scheda)" class="product-link media-link" href="gerry74.html" rel="noopener noreferrer" target="_blank">Dadi esagonali normali ad intagli passo fine</a></td>
+<td></td><td>5593</td><td>935</td><td>5S</td>
+<td class="size-cell">
+<select aria-label="Seleziona la misura per Dadi esagonali normali ad intagli passo fine" autocomplete="off" class="size-select" id="media-size-35"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select>
+</td>
+<td>74</td>
+</tr>
+<tr>
+<td><img alt="Dadi esagonali bassi ad intagli" height="100" src="53.jpg" width="130"/></td>
+<td class="description"><a aria-label="Dadi esagonali bassi ad intagli (si apre in una nuova scheda)" class="product-link media-link" href="gerry75.html" rel="noopener noreferrer" target="_blank">Dadi esagonali bassi ad intagli</a></td>
+<td></td><td>5594</td><td>979</td><td>5S</td>
+<td class="size-cell">
+<select aria-label="Seleziona la misura per Dadi esagonali bassi ad intagli" autocomplete="off" class="size-select" id="media-size-36"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select>
+</td>
+<td>75</td>
+</tr>
+<tr>
+<td><img alt="Dadi esagonali bassi ad intagli passo fine" height="100" src="53.jpg" width="130"/></td>
+<td class="description"><a aria-label="Dadi esagonali bassi ad intagli passo fine (si apre in una nuova scheda)" class="product-link media-link" href="gerry76.html" rel="noopener noreferrer" target="_blank">Dadi esagonali bassi ad intagli passo fine</a></td>
+<td></td><td>5594</td><td>979</td><td>5S</td>
+<td class="size-cell">
+<select aria-label="Seleziona la misura per Dadi esagonali bassi ad intagli passo fine" autocomplete="off" class="size-select" id="media-size-37"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select>
+</td>
+<td>76</td>
+</tr>
+<tr>
+<td><img alt="Dadi esagonali da saldare a proiezione" height="100" src="54.jpg" width="130"/></td>
+<td class="description"><a aria-label="Dadi esagonali da saldare a proiezione (si apre in una nuova scheda)" class="product-link media-link" href="gerry77.html" rel="noopener noreferrer" target="_blank">Dadi esagonali da saldare a proiezione</a></td>
+<td></td><td>–</td><td>929</td><td>C 21</td>
+<td class="size-cell">
+<select aria-label="Seleziona la misura per Dadi esagonali da saldare a proiezione" autocomplete="off" class="size-select" id="media-size-38"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select>
+</td>
+<td>77</td>
+</tr>
+<tr>
+<td><img alt="Dadi quadri sottili" height="100" src="55.jpg" width="130"/></td>
+<td class="description"><a aria-label="Dadi quadri sottili (si apre in una nuova scheda)" class="product-link media-link" href="gerry78.html" rel="noopener noreferrer" target="_blank">Dadi quadri sottili</a></td>
+<td></td><td>5596</td><td>562</td><td>Fe</td>
+<td class="size-cell">
+<select aria-label="Seleziona la misura per Dadi quadri sottili" autocomplete="off" class="size-select" id="media-size-39"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select>
+</td>
+<td>78</td>
+</tr>
+<tr>
+<td><img alt="Dadi esagonali ciechi con calotta sferica" height="100" src="56.jpg" width="130"/></td>
+<td class="description"><a aria-label="Dadi esagonali ciechi con calotta sferica (si apre in una nuova scheda)" class="product-link media-link" href="gerry79.html" rel="noopener noreferrer" target="_blank">Dadi esagonali ciechi con calotta sferica</a></td>
+<td></td><td>5721</td><td>1587</td><td>5S</td>
+<td class="size-cell">
+<select aria-label="Seleziona la misura per Dadi esagonali ciechi con calotta sferica" autocomplete="off" class="size-select" id="media-size-40"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select>
+</td>
+<td>79</td>
+</tr>
+<tr>
+<td><img alt="Dadi esagonali ciechi a calotta piatta" height="100" src="57.jpg" width="130"/></td>
+<td class="description"><a aria-label="Dadi esagonali ciechi a calotta piatta (si apre in una nuova scheda)" class="product-link media-link" href="gerry80.html" rel="noopener noreferrer" target="_blank">Dadi esagonali ciechi a calotta piatta</a></td>
+<td></td><td>2733</td><td>–</td><td>5S</td>
+<td class="size-cell">
+<select aria-label="Seleziona la misura per Dadi esagonali ciechi a calotta piatta" autocomplete="off" class="size-select" id="media-size-41"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select>
+</td>
+<td>80</td>
+</tr>
+<tr id="10-media">
+<td><img alt="Dadi esagonali normali autofrenanti con anello di poliammide" height="100" src="58.jpg" width="130"/></td>
+<td class="description"><a aria-label="Dadi esagonali normali autofrenanti con anello di poliammide (si apre in una nuova scheda)" class="product-link media-link" href="gerry81.html" rel="noopener noreferrer" target="_blank">Dadi esagonali normali autofrenanti con anello di poliammide</a></td>
+<td></td><td>7473</td><td>982</td><td>5S</td>
+<td class="size-cell">
+<select aria-label="Seleziona la misura per Dadi esagonali normali autofrenanti con anello di poliammide" autocomplete="off" class="size-select" id="media-size-42"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select>
+</td>
+<td>81</td>
+</tr>
+<tr>
+<td><img alt="Dadi esagonali normali autofrenanti con anello di poliammide passo fine" height="100" src="58.jpg" width="130"/></td>
+<td class="description"><a aria-label="Dadi esagonali normali autofrenanti con anello di poliammide passo fine (si apre in una nuova scheda)" class="product-link media-link" href="gerry82.html" rel="noopener noreferrer" target="_blank">Dadi esagonali normali autofrenanti con anello di poliammide passo fine</a></td>
+<td></td><td>7474</td><td>985</td><td>5S</td>
+<td class="size-cell">
+<select aria-label="Seleziona la misura per Dadi esagonali normali autofrenanti con anello di poliammide passo fine" autocomplete="off" class="size-select" id="media-size-43"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select>
+</td>
+<td>82</td>
+</tr>
+<tr>
+<td><img alt="Dadi esagonali elastici con filetto metrico" height="100" src="34.jpg" width="130"/></td>
+<td class="description"><a aria-label="Dadi esagonali elastici con filetto metrico (si apre in una nuova scheda)" class="product-link media-link" href="gerry83.html" rel="noopener noreferrer" target="_blank">Dadi esagonali elastici con filetto metrico</a></td>
+<td></td><td>–</td><td>7967</td><td>C 70</td>
+<td class="size-cell">
+<select aria-label="Seleziona la misura per Dadi esagonali elastici con filetto metrico" autocomplete="off" class="size-select" id="media-size-54"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select>
+</td>
+<td>83</td>
+</tr>
+<tr>
+<td><img alt="Dadi esagonali autobloccanti metallici per alte temperature" height="100" src="59.jpg" width="130"/></td>
+<td class="description"><a aria-label="Dadi esagonali autobloccanti metallici per alte temperature (si apre in una nuova scheda)" class="product-link media-link" href="gerry84.html" rel="noopener noreferrer" target="_blank">Dadi esagonali autobloccanti metallici per alte temperature</a></td>
+<td></td><td>–</td><td>980</td><td>8</td>
+<td class="size-cell">
+<select aria-label="Seleziona la misura per Dadi esagonali autobloccanti metallici per alte temperature" autocomplete="off" class="size-select" id="media-size-46"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select>
+</td>
+<td>84</td>
+</tr>
+<tr>
+<td><img alt="Dadi esagonali flangiati con dentatura di bloccaggio" height="100" src="60.jpg" width="130"/></td>
+<td class="description"><a aria-label="Dadi esagonali flangiati con dentatura di bloccaggio (si apre in una nuova scheda)" class="product-link media-link" href="gerry85.html" rel="noopener noreferrer" target="_blank">Dadi esagonali flangiati con dentatura di bloccaggio</a></td>
+<td>4161</td><td>–</td><td>6923</td><td>8</td>
+<td class="size-cell">
+<select aria-label="Seleziona la misura per Dadi esagonali flangiati con dentatura di bloccaggio" autocomplete="off" class="size-select" id="media-size-47"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select>
+</td>
+<td>85</td>
+</tr>
+<tr>
+<td><img alt="Dadi in gabbia" height="100" src="61.jpg" width="130"/></td>
+<td class="description"><a aria-label="Dadi in gabbia (si apre in una nuova scheda)" class="product-link media-link" href="gerry86.html" rel="noopener noreferrer" target="_blank">Dadi in gabbia</a></td>
+<td></td><td>–</td><td>–</td><td>6</td>
+<td class="size-cell">
+<select aria-label="Seleziona la misura per Dadi in gabbia" autocomplete="off" class="size-select" id="media-size-48"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select>
+</td>
+<td>86</td>
+</tr>
+<tr id="5-media">
+<td><img alt="Tappi conici con cava esagonale" height="100" src="62.jpg" width="130"/></td>
+<td class="description"><a aria-label="Tappi conici con cava esagonale (si apre in una nuova scheda)" class="product-link media-link" href="gerry87.html" rel="noopener noreferrer" target="_blank">Tappi conici con cava esagonale</a></td>
+<td></td><td>–</td><td>906</td><td>5.8</td>
+<td class="size-cell">
+<select aria-label="Seleziona la misura per Tappi conici con cava esagonale" autocomplete="off" class="size-select" id="media-size-49">
+<option value="">Seleziona</option><option value="1/16">1/16"</option><option value="1/8">1/8"</option><option value="1/4">1/4"</option><option value="5/16">5/16"</option><option value="3/8">3/8"</option><option value="7/16">7/16"</option><option value="1/2">1/2"</option><option value="9/16">9/16"</option><option value="5/8">5/8"</option><option value="3/4">3/4"</option><option value="7/8">7/8"</option><option value="1">1"</option><option value="1 1/4">1 1/4"</option><option value="1 1/2">1 1/2"</option><option value="2">2"</option></select>
+</td>
+<td>87</td>
+</tr>
+<tr>
+<td><img alt="Tappi cilindrici con battuta e cava esagonale" height="100" src="63.jpg" width="130"/></td>
+<td class="description"><a aria-label="Tappi cilindrici con battuta e cava esagonale (si apre in una nuova scheda)" class="product-link media-link" href="gerry88.html" rel="noopener noreferrer" target="_blank">Tappi cilindrici con battuta e cava esagonale</a></td>
+<td></td><td>–</td><td>908</td><td>5.8</td>
+<td class="size-cell">
+<select aria-label="Seleziona la misura per Tappi cilindrici con battuta e cava esagonale" autocomplete="off" class="size-select" id="media-size-50">
+<option value="">Seleziona</option><option value="1/16">1/16"</option><option value="1/8">1/8"</option><option value="1/4">1/4"</option><option value="5/16">5/16"</option><option value="3/8">3/8"</option><option value="7/16">7/16"</option><option value="1/2">1/2"</option><option value="9/16">9/16"</option><option value="5/8">5/8"</option><option value="3/4">3/4"</option><option value="7/8">7/8"</option><option value="1">1"</option><option value="1 1/4">1 1/4"</option><option value="1 1/2">1 1/2"</option><option value="2">2"</option></select>
+</td>
+<td>88</td>
+</tr>
+<tr>
+<td><img alt="Tappi cilindrici con testa esagonale" height="100" src="64.jpg" width="130"/></td>
+<td class="description"><a aria-label="Tappi cilindrici con testa esagonale (si apre in una nuova scheda)" class="product-link media-link" href="gerry89.html" rel="noopener noreferrer" target="_blank">Tappi cilindrici con testa esagonale</a></td>
+<td></td><td>–</td><td>7604</td><td>5.8</td>
+<td class="size-cell">
+<select aria-label="Seleziona la misura per Tappi cilindrici con testa esagonale" autocomplete="off" class="size-select" id="media-size-52">
+<option value="">Seleziona</option><option value="1/16">1/16"</option><option value="1/8">1/8"</option><option value="1/4">1/4"</option><option value="5/16">5/16"</option><option value="3/8">3/8"</option><option value="7/16">7/16"</option><option value="1/2">1/2"</option><option value="9/16">9/16"</option><option value="5/8">5/8"</option><option value="3/4">3/4"</option><option value="7/8">7/8"</option><option value="1">1"</option><option value="1 1/4">1 1/4"</option><option value="1 1/2">1 1/2"</option><option value="2">2"</option></select>
+</td>
+<td>89</td>
+</tr>
+<tr>
+<td><img alt="Tappi cilindrici con esagono incassato con guarnizioni" height="100" src="65.jpg" width="130"/></td>
+<td class="description"><a aria-label="Tappi cilindrici con esagono incassato con guarnizioni (si apre in una nuova scheda)" class="product-link media-link" href="gerry90.html" rel="noopener noreferrer" target="_blank">Tappi cilindrici con esagono incassato con guarnizioni</a></td>
+<td></td><td>–</td><td>–</td><td>5.8</td>
+<td class="size-cell">
+<select aria-label="Seleziona la misura per Tappi cilindrici con esagono incassato con guarnizioni" autocomplete="off" class="size-select" id="media-size-53">
+<option value="">Seleziona</option><option value="1/16">1/16"</option><option value="1/8">1/8"</option><option value="1/4">1/4"</option><option value="5/16">5/16"</option><option value="3/8">3/8"</option><option value="7/16">7/16"</option><option value="1/2">1/2"</option><option value="9/16">9/16"</option><option value="5/8">5/8"</option><option value="3/4">3/4"</option><option value="7/8">7/8"</option><option value="1">1"</option><option value="1 1/4">1 1/4"</option><option value="1 1/2">1 1/2"</option><option value="2">2"</option></select>
+</td>
+<td>90</td>
+</tr>
+</table><!-- INIZIO SEZIONE BASSA RESISTENZA --><section id="sezione-bassa-resistenza">
+<table border="1" cellpadding="8" cellspacing="0" width="100%">
+<tr bgcolor="#00994C">
+<th align="left" colspan="8" scope="colgroup">
+<font color="white" size="5">Bassa resistenza</font>
+</th>
+</tr>
+<tr bgcolor="#B2D5A8">
+<th scope="col">Disegno</th>
+<th scope="col">Descrizione</th>
+<th scope="col">ISO</th>
+<th scope="col">UNI</th>
+<th scope="col">DIN</th>
+<th scope="col">Mat./classe</th>
+<th scope="col">da/a</th>
+<th scope="col">Rif. cat. gen.</th>
+</tr>
+<tr id="1-bassa">
+<td><img alt="Bulloni a testa svasata e quadro sottotesta con dado" height="100" src="66.jpg" width="130"/></td>
+<td class="descrizione"><a aria-label="Bulloni a testa svasata e quadro sottotesta con dado (si apre in una nuova scheda)" class="product-link bassa-link" href="gerry91.html" rel="noopener noreferrer" target="_blank">Bulloni a testa svasata e quadro sottotesta con dado</a></td>
+<td></td>
+<td>6104</td>
+<td>-</td>
+<td>4.6</td>
+<td><select aria-label="Seleziona la misura per Bulloni a testa svasata e quadro sottotesta con dado" autocomplete="off" id="misura-prodotto-89"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select></td>
+<td>91</td>
+</tr>
+<tr>
+<td><img alt="Bulloni a testa svasata e nasello con dado esagonale" height="100" src="67.jpg" width="130"/></td>
+<td class="descrizione"><a aria-label="Bulloni a testa svasata e nasello con dado esagonale (si apre in una nuova scheda)" class="product-link bassa-link" href="gerry92.html" rel="noopener noreferrer" target="_blank">Bulloni a testa svasata e nasello con dado esagonale</a></td>
+<td></td>
+<td>6105</td>
+<td>604</td>
+<td>4.6</td>
+<td><select aria-label="Seleziona la misura per Bulloni a testa svasata e nasello con dado esagonale" autocomplete="off" id="misura-prodotto-90"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select></td>
+<td>92</td>
+</tr>
+<tr>
+<td><img alt="Bulloni a testa tonda larga con quadro sottotesta e dado esagonale" height="100" src="68.jpg" width="130"/></td>
+<td class="descrizione"><a aria-label="Bulloni a testa tonda larga con quadro sottotesta e dado esagonale (si apre in una nuova scheda)" class="product-link bassa-link" href="gerry93.html" rel="noopener noreferrer" target="_blank">Bulloni a testa tonda larga con quadro sottotesta e dado esagonale</a></td>
+<td>8677</td>
+<td>5732</td>
+<td>603</td>
+<td>4.8</td>
+<td><select aria-label="Seleziona la misura per Bulloni a testa tonda larga con quadro sottotesta e dado esagonale" autocomplete="off" id="misura-prodotto-91"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select></td>
+<td>93</td>
+</tr>
+<tr>
+<td><img alt="Viti a testa esagonale con gambo interamente filettato" height="100" src="22.jpg" width="130"/></td>
+<td class="descrizione"><a aria-label="Viti a testa esagonale con gambo interamente filettato (si apre in una nuova scheda)" class="product-link bassa-link" href="gerry94.html" rel="noopener noreferrer" target="_blank">Viti a testa esagonale con gambo interamente filettato</a></td>
+<td>4014</td>
+<td>5739</td>
+<td>933</td>
+<td>4.8</td>
+<td><select aria-label="Seleziona la misura per Viti a testa esagonale con gambo interamente filettato" autocomplete="off" id="misura-prodotto-92"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select></td>
+<td>94</td>
+</tr>
+<tr>
+<td><img alt="Viti a testa esagonale flangiata" height="100" src="80.jpg" width="130"/></td>
+<td class="descrizione"><a aria-label="Viti a testa esagonale flangiata (si apre in una nuova scheda)" class="product-link bassa-link" href="gerry95.html" rel="noopener noreferrer" target="_blank">Viti a testa esagonale flangiata</a></td>
+<td></td>
+<td>-</td>
+<td>6921</td>
+<td>8</td>
+<td><select aria-label="Seleziona la misura per Viti a testa esagonale flangiata" autocomplete="off" id="misura-prodotto-93"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select></td>
+<td>95</td>
+</tr>
+<tr>
+<td><img alt="Viti a testa cilindrica con intaglio" height="100" src="69.jpg" width="130"/></td>
+<td class="descrizione"><a aria-label="Viti a testa cilindrica con intaglio (si apre in una nuova scheda)" class="product-link bassa-link" href="gerry96.html" rel="noopener noreferrer" target="_blank">Viti a testa cilindrica con intaglio</a></td>
+<td>1207</td>
+<td>6107</td>
+<td>84</td>
+<td>4.8</td>
+<td><select aria-label="Seleziona la misura per Viti a testa cilindrica con intaglio" autocomplete="off" id="misura-prodotto-94"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select></td>
+<td>96</td>
+</tr>
+<tr>
+<td><img alt="Viti a testa svasata piana con intaglio" height="100" src="70.jpg" width="130"/></td>
+<td class="descrizione"><a aria-label="Viti a testa svasata piana con intaglio (si apre in una nuova scheda)" class="product-link bassa-link" href="gerry97.html" rel="noopener noreferrer" target="_blank">Viti a testa svasata piana con intaglio</a></td>
+<td>2009</td>
+<td>-</td>
+<td>963</td>
+<td>4.8</td>
+<td><select aria-label="Seleziona la misura per Viti a testa svasata piana con intaglio" autocomplete="off" id="misura-prodotto-95"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select></td>
+<td>97</td>
+</tr>
+<tr>
+<td><img alt="Viti a testa svasata con calotta ad intaglio" height="100" src="70.jpg" width="130"/></td>
+<td class="descrizione"><a aria-label="Viti a testa svasata con calotta ad intaglio (si apre in una nuova scheda)" class="product-link bassa-link" href="gerry98.html" rel="noopener noreferrer" target="_blank">Viti a testa svasata con calotta ad intaglio</a></td>
+<td>2010</td>
+<td>-</td>
+<td>964</td>
+<td>4.8</td>
+<td><select aria-label="Seleziona la misura per Viti a testa svasata con calotta ad intaglio" autocomplete="off" id="misura-prodotto-96"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select></td>
+<td>98</td>
+</tr>
+<tr>
+<td><img alt="Viti a testa bombata larga con intaglio combinato" height="100" src="71.jpg" width="130"/></td>
+<td class="descrizione"><a aria-label="Viti a testa bombata larga con intaglio combinato (si apre in una nuova scheda)" class="product-link bassa-link" href="gerry99.html" rel="noopener noreferrer" target="_blank">Viti a testa bombata larga con intaglio combinato</a></td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>4.8</td>
+<td><select aria-label="Seleziona la misura per Viti a testa bombata larga con intaglio combinato" autocomplete="off" id="misura-prodotto-97"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select></td>
+<td>99</td>
+</tr>
+<tr>
+<td><img alt="Viti a testa cilindrica con impronta a croce" height="100" src="72.jpg" width="130"/></td>
+<td class="descrizione"><a aria-label="Viti a testa cilindrica con impronta a croce (si apre in una nuova scheda)" class="product-link bassa-link" href="gerry100.html" rel="noopener noreferrer" target="_blank">Viti a testa cilindrica con impronta a croce</a></td>
+<td>7045</td>
+<td>7687</td>
+<td>7985</td>
+<td>4.8</td>
+<td><select aria-label="Seleziona la misura per Viti a testa cilindrica con impronta a croce" autocomplete="off" id="misura-prodotto-98"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select></td>
+<td>100</td>
+</tr>
+<tr>
+<td><img alt="Viti a testa svasata piana con impronta a croce" height="100" src="73.jpg" width="130"/></td>
+<td class="descrizione"><a aria-label="Viti a testa svasata piana con impronta a croce (si apre in una nuova scheda)" class="product-link bassa-link" href="gerry101.html" rel="noopener noreferrer" target="_blank">Viti a testa svasata piana con impronta a croce</a></td>
+<td>7046</td>
+<td>7688</td>
+<td>965</td>
+<td>4.8</td>
+<td><select aria-label="Seleziona la misura per Viti a testa svasata piana con impronta a croce" autocomplete="off" id="misura-prodotto-99"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select></td>
+<td>101</td>
+</tr>
+<tr>
+<td><img alt="Viti a testa svasata con calotta ed impronta a croce" height="100" src="74.jpg" width="130"/></td>
+<td class="descrizione"><a aria-label="Viti a testa svasata con calotta ed impronta a croce (si apre in una nuova scheda)" class="product-link bassa-link" href="gerry102.html" rel="noopener noreferrer" target="_blank">Viti a testa svasata con calotta ed impronta a croce</a></td>
+<td>7047</td>
+<td>7689</td>
+<td>966</td>
+<td>4.8</td>
+<td><select aria-label="Seleziona la misura per Viti a testa svasata con calotta ed impronta a croce" autocomplete="off" id="misura-prodotto-100"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select></td>
+<td>102</td>
+</tr>
+<tr id="11-bassa">
+<td><img alt="Viti autofilettanti a testa cilindrica con impronta a cacciavite" height="100" src="75.jpg" width="130"/></td>
+<td class="descrizione"><a aria-label="Viti autofilettanti a testa cilindrica con impronta a cacciavite (si apre in una nuova scheda)" class="product-link bassa-link" href="gerry103.html" rel="noopener noreferrer" target="_blank">Viti autofilettanti a testa cilindrica con impronta a cacciavite</a></td>
+<td>1481</td>
+<td>6951</td>
+<td>7971</td>
+<td>C 15</td>
+<td><select aria-label="Seleziona la misura per Viti autofilettanti a testa cilindrica con impronta a cacciavite" autocomplete="off" id="misura-prodotto-101"><option value="">Seleziona</option><option value="2,2">2,2</option><option value="6,3">6,3</option></select></td>
+<td>103</td>
+</tr>
+<tr>
+<td><img alt="Viti autofilettanti a testa svasata piana con impronta a cacciavite" height="100" src="76.jpg" width="130"/></td>
+<td class="descrizione"><a aria-label="Viti autofilettanti a testa svasata piana con impronta a cacciavite (si apre in una nuova scheda)" class="product-link bassa-link" href="gerry104.html" rel="noopener noreferrer" target="_blank">Viti autofilettanti a testa svasata piana con impronta a cacciavite</a></td>
+<td>1482</td>
+<td>6952</td>
+<td>7972</td>
+<td>C 15</td>
+<td><select aria-label="Seleziona la misura per Viti autofilettanti a testa svasata piana con impronta a cacciavite" autocomplete="off" id="misura-prodotto-102"><option value="">Seleziona</option><option value="2,2">2,2</option><option value="6,3">6,3</option></select></td>
+<td>104</td>
+</tr>
+<tr>
+<td><img alt="Viti autofilettanti a testa svasata piana con calotta ed impronta a cacciavite" height="100" src="76.jpg" width="130"/></td>
+<td class="descrizione"><a aria-label="Viti autofilettanti a testa svasata piana con calotta ed impronta a cacciavite (si apre in una nuova scheda)" class="product-link bassa-link" href="gerry105.html" rel="noopener noreferrer" target="_blank">Viti autofilettanti a testa svasata piana con calotta ed impronta a cacciavite</a></td>
+<td>1483</td>
+<td>6953</td>
+<td>7973</td>
+<td>C 15</td>
+<td><select aria-label="Seleziona la misura per Viti autofilettanti a testa svasata piana con calotta ed impronta a cacciavite" autocomplete="off" id="misura-prodotto-103"><option value="">Seleziona</option><option value="2,2">2,2</option><option value="6,3">6,3</option></select></td>
+<td>105</td>
+</tr>
+<tr>
+<td><img alt="Viti autofilettanti a testa cilindrica con impronta a croce" height="100" src="77.jpg" width="130"/></td>
+<td class="descrizione"><a aria-label="Viti autofilettanti a testa cilindrica con impronta a croce (si apre in una nuova scheda)" class="product-link bassa-link" href="gerry106.html" rel="noopener noreferrer" target="_blank">Viti autofilettanti a testa cilindrica con impronta a croce</a></td>
+<td>7049</td>
+<td>6954</td>
+<td>7981</td>
+<td>C 15</td>
+<td><select aria-label="Seleziona la misura per Viti autofilettanti a testa cilindrica con impronta a croce" autocomplete="off" id="misura-prodotto-104"><option value="">Seleziona</option><option value="2,2">2,2</option><option value="6,3">6,3</option></select></td>
+<td>106</td>
+</tr>
+<tr>
+<td><img alt="Viti autofilettanti a testa svasata piana con impronta a croce" height="100" src="78.jpg" width="130"/></td>
+<td class="descrizione"><a aria-label="Viti autofilettanti a testa svasata piana con impronta a croce (si apre in una nuova scheda)" class="product-link bassa-link" href="gerry107.html" rel="noopener noreferrer" target="_blank">Viti autofilettanti a testa svasata piana con impronta a croce</a></td>
+<td>7050</td>
+<td>6955</td>
+<td>7982</td>
+<td>C 15</td>
+<td><select aria-label="Seleziona la misura per Viti autofilettanti a testa svasata piana con impronta a croce" autocomplete="off" id="misura-prodotto-105"><option value="">Seleziona</option><option value="2,2">2,2</option><option value="6,3">6,3</option></select></td>
+<td>107</td>
+</tr>
+<tr>
+<td><img alt="Viti autofilettanti a testa svasata piana con calotta ed impronta a croce" height="100" src="78.jpg" width="130"/></td>
+<td class="descrizione"><a aria-label="Viti autofilettanti a testa svasata piana con calotta ed impronta a croce (si apre in una nuova scheda)" class="product-link bassa-link" href="gerry108.html" rel="noopener noreferrer" target="_blank">Viti autofilettanti a testa svasata piana con calotta ed impronta a croce</a></td>
+<td>7051</td>
+<td>6956</td>
+<td>7983</td>
+<td>C 15</td>
+<td><select aria-label="Seleziona la misura per Viti autofilettanti a testa svasata piana con calotta ed impronta a croce" autocomplete="off" id="misura-prodotto-106"><option value="">Seleziona</option><option value="2,2">2,2</option><option value="6,3">6,3</option></select></td>
+<td>108</td>
+</tr>
+<tr>
+<td><img alt="Viti autofilettanti a testa esagonale" height="100" src="80.jpg" width="130"/></td>
+<td class="descrizione"><a aria-label="Viti autofilettanti a testa esagonale (si apre in una nuova scheda)" class="product-link bassa-link" href="gerry109.html" rel="noopener noreferrer" target="_blank">Viti autofilettanti a testa esagonale</a></td>
+<td>1479</td>
+<td>6949</td>
+<td>7976</td>
+<td>C 15</td>
+<td><select aria-label="Seleziona la misura per Viti autofilettanti a testa esagonale" autocomplete="off" id="misura-prodotto-107"><option value="">Seleziona</option><option value="3,5">3,5</option><option value="6,3">6,3</option></select></td>
+<td>109</td>
+</tr>
+<tr>
+<td><img alt="Viti autofilettanti a testa esagonale con bordino" height="100" src="81.jpg" width="130"/></td>
+<td class="descrizione"><a aria-label="Viti autofilettanti a testa esagonale con bordino (si apre in una nuova scheda)" class="product-link bassa-link" href="gerry110.html" rel="noopener noreferrer" target="_blank">Viti autofilettanti a testa esagonale con bordino</a></td>
+<td></td>
+<td>6950</td>
+<td>-</td>
+<td>C 15</td>
+<td><select aria-label="Seleziona la misura per Viti autofilettanti a testa esagonale con bordino" autocomplete="off" id="misura-prodotto-108"><option value="">Seleziona</option><option value="2,9">2,9</option><option value="6,3">6,3</option></select></td>
+<td>110</td>
+</tr>
+<tr>
+<td><img alt="Viti autofilettanti a testa cilindrica con cava esagonale" height="100" src="82.jpg" width="130"/></td>
+<td class="descrizione"><a aria-label="Viti autofilettanti a testa cilindrica con cava esagonale (si apre in una nuova scheda)" class="product-link bassa-link" href="gerry111.html" rel="noopener noreferrer" target="_blank">Viti autofilettanti a testa cilindrica con cava esagonale</a></td>
+<td></td>
+<td>-</td>
+<td>-</td>
+<td>C 15</td>
+<td><select aria-label="Seleziona la misura per Viti autofilettanti a testa cilindrica con cava esagonale" autocomplete="off" id="misura-prodotto-109"><option value="">Seleziona</option><option value="4,8">4,8</option><option value="6,3">6,3</option></select></td>
+<td>111</td>
+</tr>
+<tr>
+<td><img alt="Viti autofilettanti a testa svasata piana con cava esagonale" height="100" src="83.jpg" width="130"/></td>
+<td class="descrizione"><a aria-label="Viti autofilettanti a testa svasata piana con cava esagonale (si apre in una nuova scheda)" class="product-link bassa-link" href="gerry112.html" rel="noopener noreferrer" target="_blank">Viti autofilettanti a testa svasata piana con cava esagonale</a></td>
+<td></td>
+<td>-</td>
+<td>-</td>
+<td>C 15</td>
+<td><select aria-label="Seleziona la misura per Viti autofilettanti a testa svasata piana con cava esagonale" autocomplete="off" id="misura-prodotto-110"><option value="">Seleziona</option><option value="3,5">3,5</option><option value="5,5">5,5</option></select></td>
+<td>112</td>
+</tr>
+<tr>
+<td><img alt="Viti autofilettanti a testa mezza tonda con impronta a croce per infissi" height="100" src="84.jpg" width="130"/></td>
+<td class="descrizione"><a aria-label="Viti autofilettanti a testa mezza tonda con impronta a croce per infissi (si apre in una nuova scheda)" class="product-link bassa-link" href="gerry113.html" rel="noopener noreferrer" target="_blank">Viti autofilettanti a testa mezza tonda con impronta a croce per infissi</a></td>
+<td></td>
+<td>-</td>
+<td>-</td>
+<td>C 15</td>
+<td><select aria-label="Seleziona la misura per Viti autofilettanti a testa mezza tonda con impronta a croce per infissi" autocomplete="off" id="misura-prodotto-111"><option value="">Seleziona</option><option value="4,2">4,2</option><option value="5,5">5,5</option></select></td>
+<td>113</td>
+</tr>
+<tr id="11.1-bassa">
+<td><img alt="Viti trilobate automaschianti testa bombata con impronta a croce" height="100" src="85.jpg" width="130"/></td>
+<td class="descrizione"><a aria-label="Viti trilobate automaschianti testa bombata con impronta a croce (si apre in una nuova scheda)" class="product-link bassa-link" href="gerry114.html" rel="noopener noreferrer" target="_blank">Viti trilobate automaschianti testa bombata con impronta a croce</a></td>
+<td></td>
+<td>8112</td>
+<td>-</td>
+<td>C 15</td>
+<td><select aria-label="Seleziona la misura per Viti trilobate automaschianti testa bombata con impronta a croce" autocomplete="off" id="misura-prodotto-112"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select></td>
+<td>114</td>
+</tr>
+<tr>
+<td><img alt="Viti trilobate automaschianti testa svasata piana con impronta a croce" height="100" src="86.jpg" width="130"/></td>
+<td class="descrizione"><a aria-label="Viti trilobate automaschianti testa svasata piana con impronta a croce (si apre in una nuova scheda)" class="product-link bassa-link" href="gerry115.html" rel="noopener noreferrer" target="_blank">Viti trilobate automaschianti testa svasata piana con impronta a croce</a></td>
+<td></td>
+<td>8113</td>
+<td>-</td>
+<td>C 15</td>
+<td><select aria-label="Seleziona la misura per Viti trilobate automaschianti testa svasata piana con impronta a croce" autocomplete="off" id="misura-prodotto-113"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select></td>
+<td>115</td>
+</tr>
+<tr>
+<td><img alt="Viti trilobate automaschianti testa svasata con calotta con impronta a croce" height="100" src="87.jpg" width="130"/></td>
+<td class="descrizione"><a aria-label="Viti trilobate automaschianti testa svasata con calotta con impronta a croce (si apre in una nuova scheda)" class="product-link bassa-link" href="gerry116.html" rel="noopener noreferrer" target="_blank">Viti trilobate automaschianti testa svasata con calotta con impronta a croce</a></td>
+<td></td>
+<td>8114</td>
+<td>-</td>
+<td>C 15</td>
+<td><select aria-label="Seleziona la misura per Viti trilobate automaschianti testa svasata con calotta con impronta a croce" autocomplete="off" id="misura-prodotto-114"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select></td>
+<td>116</td>
+</tr>
+<tr>
+<td><img alt="Viti trilobate automaschianti testa esagonale" height="100" src="88.jpg" width="130"/></td>
+<td class="descrizione"><a aria-label="Viti trilobate automaschianti testa esagonale (si apre in una nuova scheda)" class="product-link bassa-link" href="gerry117.html" rel="noopener noreferrer" target="_blank">Viti trilobate automaschianti testa esagonale</a></td>
+<td></td>
+<td>8110</td>
+<td>-</td>
+<td>C 15</td>
+<td><select aria-label="Seleziona la misura per Viti trilobate automaschianti testa esagonale" autocomplete="off" id="misura-prodotto-115"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select></td>
+<td>117</td>
+</tr>
+<tr id="12-bassa">
+<td><img alt="Viti autoforanti a testa cilindrica con impronta a croce" height="100" src="89.jpg" width="130"/></td>
+<td class="descrizione"><a aria-label="Viti autoforanti a testa cilindrica con impronta a croce (si apre in una nuova scheda)" class="product-link bassa-link" href="gerry118.html" rel="noopener noreferrer" target="_blank">Viti autoforanti a testa cilindrica con impronta a croce</a></td>
+<td>8118</td>
+<td>7504 N</td>
+<td>-</td>
+<td>C 15</td>
+<td><select aria-label="Seleziona la misura per Viti autoforanti a testa cilindrica con impronta a croce" autocomplete="off" id="misura-prodotto-116"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select></td>
+<td>118</td>
+</tr>
+<tr>
+<td><img alt="Viti autoforanti a testa esagonale con bordino" height="100" src="90.jpg" width="130"/></td>
+<td class="descrizione"><a aria-label="Viti autoforanti a testa esagonale con bordino (si apre in una nuova scheda)" class="product-link bassa-link" href="gerry119.html" rel="noopener noreferrer" target="_blank">Viti autoforanti a testa esagonale con bordino</a></td>
+<td>8117</td>
+<td>7504 K</td>
+<td>-</td>
+<td>C 15</td>
+<td><select aria-label="Seleziona la misura per Viti autoforanti a testa esagonale con bordino" autocomplete="off" id="misura-prodotto-117"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select></td>
+<td>119</td>
+</tr>
+<tr id="7.1-bassa">
+<td><img alt="Barra filettata lunghezza 1 m." height="100" src="91.jpg" width="130"/></td>
+<td class="descrizione"><a aria-label="Barra filettata lunghezza 1 m. (si apre in una nuova scheda)" class="product-link bassa-link" href="gerry120.html" rel="noopener noreferrer" target="_blank">Barra filettata lunghezza 1 m.</a></td>
+<td></td>
+<td>-</td>
+<td>975</td>
+<td>4.8</td>
+<td><select aria-label="Seleziona la misura per Barra filettata lunghezza 1 m." autocomplete="off" id="misura-prodotto-118"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select></td>
+<td>120</td>
+</tr>
+<tr>
+<td><img alt="Barra filettata lunghezza 3 m." height="100" src="91.jpg" width="130"/></td>
+<td class="descrizione"><a aria-label="Barra filettata lunghezza 3 m. (si apre in una nuova scheda)" class="product-link bassa-link" href="gerry121.html" rel="noopener noreferrer" target="_blank">Barra filettata lunghezza 3 m.</a></td>
+<td></td>
+<td>-</td>
+<td>-</td>
+<td>4.8</td>
+<td><select aria-label="Seleziona la misura per Barra filettata lunghezza 3 m." autocomplete="off" id="misura-prodotto-119"><option value="">Seleziona</option><option value="M4">M4</option><option value="M6">M6</option><option value="M10">M10</option><option value="M12">M12</option><option value="M14">M14</option><option value="M16">M16</option></select></td>
+<td>121</td>
+</tr>
+</table>
+</section><!-- FINE SEZIONE BASSA RESISTENZA --><footer class="site-footer">Catalogo INFOPPE. Per consultare i prodotti, utilizza l’indice o i collegamenti nelle tabelle.</footer></main>
+</body>
+</html>
