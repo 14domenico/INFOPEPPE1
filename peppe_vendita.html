@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Condizioni generali di vendita - INFOPEPPE">
+  <title>Condizioni generali di vendita | INFOPEPPE</title>
+  <style>
+    :root {
+      --green: #079b55;
+      --green-dark: #087847;
+      --green-soft: #eaf6ef;
+      --ink: #202923;
+      --muted: #647168;
+      --line: #e2e9e4;
+      --paper: #ffffff;
+      --bg: #f3f7f4;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.65;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(105deg, rgba(255,255,255,.97) 0%, rgba(235,247,239,.96) 58%, rgba(211,239,222,.95) 100%);
+      border-bottom: 1px solid #d8e9dd;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 360px;
+      height: 360px;
+      border: 54px solid rgba(7,155,85,.08);
+      border-radius: 50%;
+      right: -130px;
+      top: -210px;
+    }
+    .hero-inner {
+      max-width: 1120px;
+      min-height: 190px;
+      margin: auto;
+      padding: 34px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      position: relative;
+      z-index: 1;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--green-dark);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 26px;
+      height: 2px;
+      background: var(--green);
+    }
+    h1 {
+      margin: 0;
+      max-width: 720px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      line-height: 1.08;
+      letter-spacing: -.035em;
+      color: #17251d;
+    }
+    .brand {
+      flex: 0 0 auto;
+      width: 154px;
+      min-height: 118px;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 9px;
+      color: white;
+      background: var(--green);
+      border-radius: 18px 4px 18px 4px;
+      box-shadow: 0 12px 28px rgba(8,120,71,.18);
+      text-align: center;
+    }
+    .brand-mark {
+      display: flex;
+      gap: 5px;
+    }
+    .brand-mark span {
+      width: 24px;
+      height: 20px;
+      border: 3px solid white;
+      border-radius: 4px;
+      display: block;
+    }
+    .brand strong {
+      font-size: .72rem;
+      line-height: 1.15;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    main {
+      width: min(100% - 36px, 980px);
+      margin: 42px auto 64px;
+    }
+    .intro {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 18px 22px;
+      margin-bottom: 22px;
+      background: var(--green-soft);
+      border: 1px solid #d6ecde;
+      border-radius: 14px;
+      color: #355344;
+      font-size: .94rem;
+    }
+    .intro-icon {
+      display: grid;
+      place-items: center;
+      flex: 0 0 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: white;
+      color: var(--green-dark);
+      font-weight: 900;
+    }
+    .document {
+      padding: clamp(22px, 4vw, 46px);
+      background: var(--paper);
+      border: 1px solid #e7eee9;
+      border-radius: 20px;
+      box-shadow: 0 18px 55px rgba(28,58,39,.07);
+    }
+    .section {
+      padding: 0 0 23px;
+      margin: 0 0 23px;
+      border-bottom: 1px solid var(--line);
+    }
+    .section:last-of-type {
+      border-bottom: 0;
+      margin-bottom: 0;
+      padding-bottom: 8px;
+    }
+    .section h2 {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 8px;
+      color: var(--green-dark);
+      font-size: 1.04rem;
+      line-height: 1.3;
+      font-weight: 800;
+    }
+    .section h2::before {
+      content: "";
+      width: 7px;
+      height: 22px;
+      border-radius: 8px;
+      background: var(--green);
+      box-shadow: 0 0 0 4px var(--green-soft);
+    }
+    .section p {
+      margin: 0;
+      color: #48544c;
+      font-size: .94rem;
+      text-align: justify;
+    }
+    .legal-note {
+      margin-top: 26px;
+      padding: 19px 22px;
+      background: #f7faf8;
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--green);
+      border-radius: 10px;
+      font-size: .93rem;
+      font-weight: 750;
+      color: #29372e;
+    }
+    footer {
+      padding: 22px 18px 30px;
+      text-align: center;
+      color: var(--muted);
+      font-size: .82rem;
+    }
+    footer span { color: var(--green-dark); font-weight: 800; }
+
+    @media (max-width: 640px) {
+      .hero-inner {
+        min-height: auto;
+        padding: 30px 22px;
+        align-items: flex-start;
+      }
+      .brand {
+        width: 94px;
+        min-height: 86px;
+        padding: 12px 8px;
+        border-radius: 13px 3px 13px 3px;
+      }
+      .brand-mark span { width: 16px; height: 14px; border-width: 2px; }
+      .brand strong { font-size: .55rem; }
+      main { width: min(100% - 22px, 980px); margin-top: 22px; }
+      .document { padding: 23px 19px; border-radius: 15px; }
+      .section p { text-align: left; font-size: .91rem; }
+      .intro { padding: 15px; }
+    }
+
+    @media print {
+      body { background: white; }
+      .hero { border: 0; }
+      .hero-inner { min-height: 125px; padding: 20px 0; }
+      main { width: 100%; margin: 20px auto; }
+      .document { box-shadow: none; border: 0; padding: 10px 0; }
+      .intro, footer { display: none; }
+      .section { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow">INFOPEPPE</div>
+        <h1>Condizioni generali<br>di vendita</h1>
+      </div>
+      <div class="brand" aria-label="INFOPEPPE">
+        <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+        <strong>INFOPEPPE</strong>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="intro">
+      <div class="intro-icon">i</div>
+      <div>Ti invitiamo a leggere attentamente le condizioni generali di vendita. Le disposizioni riportate di seguito regolano gli ordini, i pagamenti, le consegne e le garanzie sui prodotti.</div>
+    </div>
+
+    <article class="document">
+      <section class="section">
+        <h2>Ordini</h2>
+        <p>Gli ordini si intendono accettati solo dopo nostra approvazione, che può essere tacita con l'evasione dell'ordine od esplicita con conferma scritta. La merce offerta per pronta spedizione o consegna si intende sempre come clausola “per quanto in tempo e salvo il venduto”. L'evasione degli ordini avviene sempre, a prescindere dalla quantità ordinata, in confezioni standard o multipli delle stesse; qualora il committente esiga confezioni in quantità differenti dalle standard, le stesse verranno approntate come richiesta ma senza che ciò dia diritto a maggiori addebiti per costi di gestione. In caso di mancato ritiro delle merci ordinate, da parte nostra potremo pretendere l'esecuzione del contratto oppure la sua risoluzione: in questo ultimo caso il committente dovrà corrispondere il 20% dell'importo delle forniture a titolo di penale.</p>
+      </section>
+
+      <section class="section">
+        <h2>Prezzi</h2>
+        <p>I prezzi si intendono per merce resa f.co ns. magazzino. I prezzi esposti a listino hanno la stessa validità del listino stesso, i prezzi relativi a nostre offerte verbali o scritte non possono avere validità superiore a trenta giorni di calendario, salvo periodo inferiore da noi specificato in fase d'offerta. In ogni caso i prezzi esposti o comunicati possono subire variazioni senza preavviso per improvvisa variazione del costo della materia prima, dei costi di produzione o del costo di mano d'opera per quanto riguarda i prodotti di nostra fabbricazione, per improvvisa variazione dei costi all'origine o variazioni repentine del tasso di cambio della nostra moneta per quanto riguarda i prodotti da noi commercializzati e/o importati.</p>
+      </section>
+
+      <section class="section">
+        <h2>Confezione ed imballo</h2>
+        <p>Per ogni fattura viene addebitato quale concorso spese confezione ed imballo un importo pari all'1,5% del valore netto merce con un minimo forfettario di Lit. 5.000.</p>
+      </section>
+
+      <section class="section">
+        <h2>Pagamenti</h2>
+        <p>I pagamenti devono essere effettuati al nostro domicilio entro i termini esposti sulla fattura. L'accettazione di cambiali o l'emissione di tratte non costituisce deroga né al luogo di pagamento né ai termini esposti in fattura. Qualsiasi controversia non darà diritto alla sospensione o modificazione dei termini di pagamento convenuti.</p>
+      </section>
+
+      <section class="section">
+        <h2>Interessi di mora</h2>
+        <p>Il mancato rispetto dei termini di pagamento riportati in fattura viene considerato come condizione sufficiente per la messa in mora senza altro avviso, in conseguenza dal giorno successivo alla scadenza pattuita viene conteggiato il periodo di mora sino al momento della reale disponibilità da parte nostra della cifra dovuta; il tasso d'interesse che verrà applicato per ritardato pagamento è esposto su ogni fattura. L'addebito degli interessi di mora non crea pregiudizio alla sospensione da parte nostra delle forniture sino a definizione dei pagamenti sospesi.</p>
+      </section>
+
+      <section class="section">
+        <h2>Clausola di riservato dominio</h2>
+        <p>Tutti i nostri materiali sono venduti con patto di riservato dominio. Pertanto sino a che non saranno integralmente pagate le fatture, i materiali si intendono di ns. proprietà, ai sensi dell'art. 1523 C.C.</p>
+      </section>
+
+      <section class="section">
+        <h2>Consegna</h2>
+        <p>I termini di consegna non sono tassativi e pertanto devono intendersi approssimativi; verificandosi casi fortuiti o di forza maggiore (compreso il caso di guerra, di mobilitazione o di requisizione) ci riserviamo il diritto di annullare in tutto od in parte le ordinazioni, senza che il committente possa richiedere risarcimento di qualsiasi danno. Le avarie alle macchine, le interruzioni o limitazioni di energia elettrica o gas, i ritardi o insufficienza dei vagoni ferroviari e mezzi di trasporto, nonché qualsiasi fatto accidentale da cui esuli la nostra colpa costituiscono casi fortuiti e di forza maggiore.</p>
+      </section>
+
+      <section class="section">
+        <h2>Spedizione</h2>
+        <p>La merce viaggia sempre a rischio e pericolo del committente, viene esclusa ogni nostra responsabilità, anche in caso di vendita franco destino o stazione arrivo. È dovere del committente verificare le condizioni dei colli prima del ritiro, facendo le dovute riserve a chi di ragione in caso di differenze di peso o di constatate avarie. Eventuali assicurazioni sono a carico del committente e devono essere richieste esplicitamente nell'ordine. In caso di mancata indicazione da parte del committente delle modalità di spedizione, agiremo su nostra iniziativa al meglio nell'interesse del committente, ma senza alcuna responsabilità per quanto riguarda le tariffe e la via di trasporto prescelta.</p>
+      </section>
+
+      <section class="section">
+        <h2>Reclami e resi</h2>
+        <p>Non si accettano reclami trascorsi otto giorni dal ricevimento della merce. Per nessun motivo sarà accettata di ritorno, senza nostra autorizzazione scritta, merce regolarmente ordinata.</p>
+      </section>
+
+      <section class="section">
+        <h2>Garanzia</h2>
+        <p>Garantiamo i nostri prodotti contro i difetti di fabbricazione, ma in ogni caso la nostra responsabilità è limitata alla sostituzione gratuita dei particolari da noi fabbricati o commercializzati, purché non siano stati modificati, manomessi o ne sia stato fatto un uso improprio. Non viene comunque accettata alcuna responsabilità per qualunque conseguenza e/o danno derivante da merce fornita, compresi: costi di mano d'opera per smontaggi e/o montaggi, costi di selezione, costi per l'eventuale acquisto di parti complementari e costi per fermi di produzione. Le caratteristiche, le prestazioni, i pesi e le misure indicati nei cataloghi si intendono del tutto indicativi ed approssimativi e possono variare senza preavviso. Per i materiali non di nostra fabbricazione, la garanzia viene concessa con tutte le limitazioni che ci dovessero essere imposte dai nostri fornitori.</p>
+      </section>
+
+      
+
+      <div class="legal-note">N.B. Le suddette condizioni si intendono accettate integralmente ed incondizionatamente con l'emissione di ordinazione scritta o verbale, salvo nostre specifiche deroghe scritte.</div>
+    </article>
+  </main>
+
+  <footer>
+    <span>INFOPEPPE</span> · Condizioni generali di vendita
+  </footer>
+</body>
+</html>
